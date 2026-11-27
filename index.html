@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KairoPhoto</title>
+<meta name="description" content="KairoPhoto: find duplicate and bad photos, sort 100,000 pictures by people, places and events, on your own Windows PC; drive it from your phone with Claude Code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234c8dff'/%3E%3Cpath d='M6 23l7-9 5 6 3-4 5 7z' fill='white'/%3E%3Ccircle cx='22' cy='10' r='3' fill='white'/%3E%3C/svg%3E">
+<style>
+:root { --bg:#ffffff; --bg2:#f4f6f9; --card:#ffffff; --text:#1b1f26; --dim:#5b6573; --line:#e2e6ec; --acc:#2f6fe4; --acc2:#e8f0ff; --code:#f1f3f7; --ok:#1d9c63; --warn:#d9534f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1115; --bg2:#151821; --card:#181c24; --text:#e7eaee; --dim:#9aa4b1; --line:#2a303b; --acc:#5b93ff; --acc2:#1c2840; --code:#1d222c; --ok:#3ecf8e; --warn:#ff6b5b; } }
+:root[data-theme="dark"] { --bg:#0f1115; --bg2:#151821; --card:#181c24; --text:#e7eaee; --dim:#9aa4b1; --line:#2a303b; --acc:#5b93ff; --acc2:#1c2840; --code:#1d222c; --ok:#3ecf8e; --warn:#ff6b5b; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+nav { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+nav .wrap { display:flex; align-items:center; gap:18px; height:56px; }
+nav .brand { font-weight:700; font-size:18px; color:var(--text); display:flex; align-items:center; gap:8px; }
+nav .brand i { width:22px; height:22px; border-radius:6px; background:var(--acc); display:inline-block; }
+nav .links { display:flex; gap:16px; font-size:15px; }
+nav .links a { color:var(--dim); }
+nav .sp { flex:1; }
+.lang { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.lang button { background:none; border:0; color:var(--dim); padding:4px 11px; font:inherit; font-size:14px; cursor:pointer; }
+.lang button.on { background:var(--acc); color:#fff; }
+header.hero { padding:64px 0 40px; background:linear-gradient(180deg, var(--acc2), var(--bg)); }
+.hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+.hero h1 { font-size:44px; line-height:1.15; margin:0 0 16px; letter-spacing:-.5px; }
+.hero p.lead { font-size:19px; color:var(--dim); margin:0 0 24px; }
+.btns { display:flex; gap:12px; flex-wrap:wrap; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:10px; font-weight:600; border:1px solid var(--line); color:var(--text); background:var(--card); }
+.btn.pri { background:var(--acc); border-color:var(--acc); color:#fff; }
+.btn:hover { text-decoration:none; filter:brightness(1.05); }
+.small { font-size:14px; color:var(--dim); margin-top:10px; }
+.phones { display:flex; gap:14px; justify-content:center; }
+.phones img { width:46%; max-width:230px; border-radius:22px; border:6px solid #11141a; box-shadow:0 12px 40px rgba(0,0,0,.25); }
+.phones img:nth-child(2) { margin-top:40px; }
+section { padding:56px 0; }
+section.alt { background:var(--bg2); }
+h2 { font-size:30px; margin:0 0 8px; letter-spacing:-.3px; }
+h2 + p.sub { color:var(--dim); margin:0 0 28px; font-size:17px; }
+h3 { font-size:19px; margin:0 0 6px; }
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px; }
+.card p { margin:0; color:var(--dim); font-size:15px; }
+.card .ic { font-size:24px; margin-bottom:6px; }
+.gallery { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+.gallery figure { margin:0; text-align:center; }
+.gallery img { width:100%; border-radius:16px; border:5px solid #11141a; }
+.gallery figcaption { font-size:14px; color:var(--dim); margin-top:6px; }
+.desk { margin-top:24px; }
+.desk img { width:100%; border-radius:12px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.18); }
+ol.steps { counter-reset:s; list-style:none; padding:0; margin:0; }
+ol.steps > li { counter-increment:s; position:relative; padding:0 0 22px 52px; }
+ol.steps > li::before { content:counter(s); position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:var(--acc); color:#fff;
+                        font-weight:700; display:flex; align-items:center; justify-content:center; }
+ol.steps > li p { margin:4px 0 8px; color:var(--dim); }
+pre, code { font-family:ui-monospace, "Cascadia Mono", Consolas, monospace; font-size:14px; }
+code { background:var(--code); padding:1px 6px; border-radius:5px; }
+pre { background:var(--code); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; margin:6px 0 10px; line-height:1.5; }
+pre code { background:none; padding:0; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.chat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.chat .me { align-self:flex-end; background:var(--acc); color:#fff; padding:8px 13px; border-radius:16px 16px 4px 16px; max-width:85%; font-size:15px; }
+.chat .ai { align-self:flex-start; background:var(--bg2); border:1px solid var(--line); padding:8px 13px; border-radius:16px 16px 16px 4px; max-width:92%; font-size:15px; }
+.chat .ai code { font-size:13px; }
+.note { border-left:4px solid var(--acc); background:var(--acc2); padding:10px 14px; border-radius:6px; margin:14px 0; font-size:15px; }
+.note.warn { border-color:var(--warn); }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--dim); font-weight:600; }
+td code { white-space:nowrap; }
+details { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:10px; background:var(--card); }
+details summary { cursor:pointer; font-weight:600; }
+details p { color:var(--dim); margin:8px 0 2px; }
+footer { padding:30px 0 50px; color:var(--dim); font-size:14px; border-top:1px solid var(--line); }
+/* one language at a time */
+html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !important; }
+@media (max-width: 860px) {
+  .hero .wrap, .cols { grid-template-columns:1fr; }
+  .hero h1 { font-size:34px; }
+  .gallery { grid-template-columns:repeat(2, 1fr); }
+  .grid { grid-template-columns:1fr; }
+  nav .links { display:none; }
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><i></i>KairoPhoto</a>
+  <div class="links">
+    <a href="#features"><span data-l="en">Features</span><span data-l="zh">功能</span></a>
+    <a href="#start"><span data-l="en">Get started</span><span data-l="zh">开始使用</span></a>
+    <a href="#claude"><span data-l="en">With Claude Code</span><span data-l="zh">用 Claude Code 遥控</span></a>
+    <a href="#commands"><span data-l="en">Commands</span><span data-l="zh">命令</span></a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <span class="sp"></span>
+  <div class="lang"><button data-set="zh">中文</button><button data-set="en">EN</button></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1 data-l="en">Clean up and find 100,000 photos, on your own PC</h1>
+    <h1 data-l="zh">在自己的电脑上，整理和查找十万张照片</h1>
+    <p class="lead" data-l="en">KairoPhoto finds duplicates, near duplicates and shots you would delete, sorts your pictures by people, places
+      and events, and lets you browse and tidy them from your phone. Nothing leaves your computer, and with Claude Code you
+      can run it all from anywhere by just asking.</p>
+    <p class="lead" data-l="zh">KairoPhoto 找出重复、近似重复和该删的照片，按人物、地点、事件整理，在手机上就能浏览和清理。
+      照片不离开你的电脑；配合 Claude Code，人在外面也能用一句话让它干活。</p>
+    <div class="btns">
+      <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/latest">⬇ <span data-l="en">Download for Windows</span><span data-l="zh">下载 Windows 版</span></a>
+      <a class="btn" href="#claude"><span data-l="en">Use it with Claude Code</span><span data-l="zh">配合 Claude Code 使用</span></a>
+    </div>
+    <p class="small" data-l="en">Windows 10 / 11, 64-bit · free · runs offline · AI on your CPU (OpenVINO)</p>
+    <p class="small" data-l="zh">Windows 10 / 11 64 位 · 免费 · 离线运行 · AI 在本机 CPU 上运行（OpenVINO）</p>
+  </div>
+  <div class="phones">
+    <img class="sw" data-src="phone-scroll" alt="">
+    <img class="sw" data-src="phone-select" alt="">
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2><span data-l="en">What it does</span><span data-l="zh">能做什么</span></h2>
+  <p class="sub" data-l="en">Point it at your photo folders (a PC drive, an external disk, a Lomorage library). It reads, never writes.</p>
+  <p class="sub" data-l="zh">把它指向照片目录（电脑硬盘、移动硬盘、Lomorage 照片库都行）。只读取，不修改。</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🧹</div><h3 data-l="en">Duplicates, the best kept</h3><h3 data-l="zh">重复照片，留下最好的</h3>
+      <p data-l="en">Exact copies, re-saves and burst shots; in each group the sharpest, largest one is the one to keep.</p>
+      <p data-l="zh">完全相同的、重新保存的、连拍的；每组推荐保留最清晰、分辨率最高的那张。</p></div>
+    <div class="card"><div class="ic">🗑️</div><h3 data-l="en">Shots you would delete</h3><h3 data-l="zh">该删的照片</h3>
+      <p data-l="en">Very blurry, taken in the pocket, overexposed, videos under 1.5 s, screenshots, pictures saved from apps.</p>
+      <p data-l="zh">非常模糊的、口袋里误拍的、过曝的、不到 1.5 秒的视频、截图、从 App 保存的图片。</p></div>
+    <div class="card"><div class="ic">🔎</div><h3 data-l="en">Search by what is in it</h3><h3 data-l="zh">按画面内容搜索</h3>
+      <p data-l="en">“sunset at the beach”, “receipt”, “a cat on the sofa”, in English or Chinese; people, landscapes, documents, food, pets sorted for you.</p>
+      <p data-l="zh">“海边的日落”“收据”“沙发上的猫”，中文英文都行；人物、风景、文档、美食、宠物自动分好。</p></div>
+    <div class="card"><div class="ic">🙂</div><h3 data-l="en">People</h3><h3 data-l="zh">人物</h3>
+      <p data-l="en">Faces sorted by who they are; name, merge or hide a person.</p>
+      <p data-l="zh">按人脸把照片归到每个人；可以命名、合并、隐藏。</p></div>
+    <div class="card"><div class="ic">📍</div><h3 data-l="en">Places and events</h3><h3 data-l="zh">地点和事件</h3>
+      <p data-l="en">The town of every picture with GPS (offline), and pictures grouped into outings and trip days.</p>
+      <p data-l="zh">有 GPS 的照片离线标出城市；同一次出游、同一天的照片归成一个事件。</p></div>
+    <div class="card"><div class="ic">📱</div><h3 data-l="en">On your phone</h3><h3 data-l="zh">手机上浏览</h3>
+      <p data-l="en">A web page on your home network: a fast scroll through years of pictures, open, download, move to the trash.</p>
+      <p data-l="zh">家里网络上的网页：快速滚动多年的照片，看大图、下载、移到回收站。</p></div>
+    <div class="card"><div class="ic">🔒</div><h3 data-l="en">Safe</h3><h3 data-l="zh">放心</h3>
+      <p data-l="en">Files are never changed. “Delete” moves them to a trash folder you choose, and they come back with one tap.</p>
+      <p data-l="zh">原文件从不修改。“删除”只是移到你指定的回收站目录，一点就能恢复。</p></div>
+    <div class="card"><div class="ic">⚡</div><h3 data-l="en">Fast</h3><h3 data-l="zh">快</h3>
+      <p data-l="en">100+ photos a second when scanning; only new files the next time; a library of 60,000 opens on the phone in 1.5 s.</p>
+      <p data-l="zh">扫描每秒 100 多张，再扫只看新文件；6 万张的照片库在手机上 1.5 秒打开。</p></div>
+    <div class="card"><div class="ic">🤖</div><h3 data-l="en">Made for agents</h3><h3 data-l="zh">适合 AI 代理使用</h3>
+      <p data-l="en">Every command answers in JSON. Claude Code reads the included CLAUDE.md and knows what to do.</p>
+      <p data-l="zh">每个命令都能输出 JSON。包里带的 CLAUDE.md 让 Claude Code 一看就会用。</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2><span data-l="en">How it looks</span><span data-l="zh">长什么样</span></h2>
+  <p class="sub" data-l="en">The pictures here are made up for this page.</p>
+  <p class="sub" data-l="zh">这里的照片是为本页生成的示例。</p>
+  <div class="gallery">
+    <figure><img class="sw" data-src="phone-filters" alt=""><figcaption data-l="en">Categories, one tap away</figcaption><figcaption data-l="zh">分类一点就到</figcaption></figure>
+    <figure><img class="sw" data-src="phone-similar" alt=""><figcaption data-l="en">Similar pictures, the one to keep</figcaption><figcaption data-l="zh">相似照片，推荐保留哪张</figcaption></figure>
+    <figure><img class="sw" data-src="phone-events" alt=""><figcaption data-l="en">Events and places</figcaption><figcaption data-l="zh">事件和地点</figcaption></figure>
+    <figure><img class="sw" data-src="phone-viewer" alt=""><figcaption data-l="en">Open, download, trash</figcaption><figcaption data-l="zh">看大图、下载、删除</figcaption></figure>
+  </div>
+  <div class="desk"><img class="sw" data-src="desktop-viewer" alt=""></div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2><span data-l="en">Get started</span><span data-l="zh">开始使用</span></h2>
+  <p class="sub" data-l="en">Five minutes, no installer.</p>
+  <p class="sub" data-l="zh">五分钟，不用安装。</p>
+  <ol class="steps">
+    <li><h3 data-l="en">Download and unzip</h3><h3 data-l="zh">下载并解压</h3>
+      <p data-l="en">Get <code>kairophoto-win64-….zip</code> from <a href="https://github.com/aisnote/kairophoto-app/releases/latest">Releases</a> and unzip it, for example to <code>C:\KairoPhoto</code>. Open PowerShell there.</p>
+      <p data-l="zh">从 <a href="https://github.com/aisnote/kairophoto-app/releases/latest">Releases</a> 下载 <code>kairophoto-win64-….zip</code>，解压到比如 <code>C:\KairoPhoto</code>，在这个目录打开 PowerShell。</p>
+      <pre><code>cd C:\KairoPhoto
+powershell -NoProfile -ExecutionPolicy Bypass -File get-ffmpeg.ps1   # videos: once</code></pre></li>
+    <li><h3 data-l="en">Choose a trash folder</h3><h3 data-l="zh">设置回收站目录</h3>
+      <p data-l="en">Where deleted pictures go (and come back from). On the same drive as the photos, moving is instant.</p>
+      <p data-l="zh">删除的照片会移到这里（也能从这里恢复）。和照片在同一个盘上，移动是瞬间完成的。</p>
+      <pre><code>.\kairophoto config trash D:\PhotoTrash</code></pre></li>
+    <li><h3 data-l="en">Scan</h3><h3 data-l="zh">扫描</h3>
+      <p data-l="en">The first scan looks at every file and then at every picture with the AI (8 to 10 a second on a CPU: leave it running). Later scans only look at what is new. Ctrl+C stops; scanning again goes on.</p>
+      <p data-l="zh">第一次会逐个读文件，再用 AI 看每张照片（CPU 上每秒 8–10 张，让它跑着就行）。以后再扫只看新增的。Ctrl+C 可以中断，再扫会接着做。</p>
+      <pre><code>.\kairophoto scan D:\Photos E:\Phone</code></pre></li>
+    <li><h3 data-l="en">Open it on your phone</h3><h3 data-l="zh">在手机上打开</h3>
+      <p data-l="en">It prints addresses with an access token: open the one starting with your network's address (192.168.…) on any phone or computer at home.</p>
+      <p data-l="zh">它会打印带访问令牌的地址：在家里任何手机或电脑上，打开以 192.168.… 开头的那个。</p>
+      <pre><code>.\kairophoto serve</code></pre></li>
+  </ol>
+  <div class="note" data-l="en">The catalogue (database and thumbnails) lives in <code>%LOCALAPPDATA%\KairoPhoto</code>. <code>.\kairophoto doctor</code> checks everything; <code>.\kairophoto --help</code> lists the commands.</div>
+  <div class="note" data-l="zh">目录库（数据库和缩略图）在 <code>%LOCALAPPDATA%\KairoPhoto</code>。<code>.\kairophoto doctor</code> 检查一切是否就绪，<code>.\kairophoto --help</code> 列出所有命令。</div>
+</div></section>
+
+<section id="claude" class="alt"><div class="wrap">
+  <h2><span data-l="en">Run it from your phone with Claude Code</span><span data-l="zh">用 Claude Code 在手机上遥控</span></h2>
+  <p class="sub" data-l="en">Claude Code runs on your Windows PC, next to your photos. With Remote Control you talk to it from the Claude app on your phone, from anywhere: it runs KairoPhoto, reads the results and tells you what it found. Your files stay on your PC.</p>
+  <p class="sub" data-l="zh">Claude Code 跑在你的 Windows 电脑上，就在照片旁边。开了 Remote Control（远程控制），你在手机的 Claude App 里跟它说话就行，人在哪里都可以：它去运行 KairoPhoto、读结果、告诉你发现了什么。文件一直留在你的电脑上。</p>
+  <div class="cols">
+    <div>
+      <ol class="steps">
+        <li><h3 data-l="en">Install Claude Code on the PC</h3><h3 data-l="zh">在电脑上安装 Claude Code</h3>
+          <p data-l="en">In PowerShell (no administrator needed). It needs a Claude Pro, Max, Team or Enterprise plan.</p>
+          <p data-l="zh">在 PowerShell 里运行（不需要管理员）。需要 Claude Pro、Max、Team 或 Enterprise 方案。</p>
+          <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+          <p data-l="en">Or <code>winget install Anthropic.ClaudeCode</code>. Open a new terminal and check with <code>claude --version</code>.</p>
+          <p data-l="zh">也可以 <code>winget install Anthropic.ClaudeCode</code>。打开新的终端，用 <code>claude --version</code> 确认装好了。</p></li>
+        <li><h3 data-l="en">Start it in the KairoPhoto folder and sign in</h3><h3 data-l="zh">在 KairoPhoto 目录里启动并登录</h3>
+          <p data-l="en">The first time it asks you to sign in with your Claude account (or type <code>/login</code>) and to trust the folder. It reads <code>CLAUDE.md</code> from the folder, so it already knows how to use KairoPhoto.</p>
+          <p data-l="zh">第一次会让你用 Claude 账号登录（或输入 <code>/login</code>），并确认信任这个目录。它会读目录里的 <code>CLAUDE.md</code>，所以一开始就知道怎么用 KairoPhoto。</p>
+          <pre><code>cd C:\KairoPhoto
+claude</code></pre></li>
+        <li><h3 data-l="en">Turn on Remote Control</h3><h3 data-l="zh">打开远程控制</h3>
+          <p data-l="en">Type <code>/remote-control</code> in the session (or start a server that waits for your phone with <code>claude remote-control --name "KairoPhoto"</code>; press the space bar for a QR code).</p>
+          <p data-l="zh">在会话里输入 <code>/remote-control</code>（或者用 <code>claude remote-control --name "KairoPhoto"</code> 启动一个等手机来连的服务，按空格键显示二维码）。</p>
+          <pre><code>/remote-control KairoPhoto</code></pre>
+          <p data-l="en">To have every session reachable from the phone, turn on <b>Enable Remote Control for all sessions</b> in <code>/config</code>.</p>
+          <p data-l="zh">想让每次启动都能从手机连上：在 <code>/config</code> 里打开 <b>Enable Remote Control for all sessions</b>。</p></li>
+        <li><h3 data-l="en">Open it on your phone</h3><h3 data-l="zh">在手机上打开</h3>
+          <p data-l="en">Scan the QR code, or open the Claude app (iOS, Android) and find the session under Code, or go to claude.ai/code in a browser.</p>
+          <p data-l="zh">扫二维码；或打开 Claude App（iOS、Android），在 Code 里找到这个会话；也可以在浏览器打开 claude.ai/code。</p></li>
+      </ol>
+      <div class="note warn" data-l="en">The PC has to stay on and <code>claude</code> keep running: set your PC not to sleep while plugged in (Settings › System › Power). If the connection drops, it comes back by itself when the PC is online again.</div>
+      <div class="note warn" data-l="zh">电脑要开着，<code>claude</code> 要一直运行：把电脑设成插电时不睡眠（设置 › 系统 › 电源）。断线后，电脑重新联网会自动连回来。</div>
+    </div>
+    <div>
+      <h3 data-l="en">Then just ask</h3><h3 data-l="zh">然后直接说</h3>
+      <div class="chat" data-l="en">
+        <div class="me">Scan my external disk L: and tell me how much space the duplicates take.</div>
+        <div class="ai">Scanned 48,213 files (512 GB) on L:. 3,120 groups of exact copies and 2,884 of similar pictures; deleting the suggested ones frees <b>38.4 GB</b>. The AI is still looking at the pictures (about 90 minutes); I'll keep it running.</div>
+        <div class="me">Show me what you would delete first, don't delete yet.</div>
+        <div class="ai">Here is a dry run: 3,410 exact copies (24.1 GB), 5,206 near duplicates… Most of the copies are in <code>L:\Old phone backup</code>… Shall I move the exact copies to <code>L:\PhotoTrash</code>? You can bring them back any time.</div>
+        <div class="me">Give me the web page so I can look on my phone.</div>
+        <div class="ai">It's running: <code>http://192.168.1.20:8642/?t=…</code> (open it on your home Wi-Fi).</div>
+      </div>
+      <div class="chat" data-l="zh">
+        <div class="me">扫描移动硬盘 L 盘，告诉我重复照片占了多少空间。</div>
+        <div class="ai">L 盘一共 48,213 个文件（512 GB）。完全相同的有 3,120 组，相似的 2,884 组；删掉建议删除的能腾出 <b>38.4 GB</b>。AI 还在看照片（大约 90 分钟），我让它在后台继续跑。</div>
+        <div class="me">先给我看看你打算删哪些，先别删。</div>
+        <div class="ai">这是预演结果：完全相同的副本 3,410 个（24.1 GB）、近似重复 5,206 个……副本大多在 <code>L:\旧手机备份</code>……要把完全相同的副本移到 <code>L:\PhotoTrash</code> 吗？随时可以恢复。</div>
+        <div class="me">把网页地址给我，我在手机上看看。</div>
+        <div class="ai">已经开好了：<code>http://192.168.1.20:8642/?t=…</code>（连家里的 Wi-Fi 打开）。</div>
+      </div>
+      <h3 style="margin-top:18px" data-l="en">More to try</h3><h3 style="margin-top:18px" data-l="zh">还可以这样说</h3>
+      <ul data-l="en">
+        <li>“Find the photos of a receipt from last March.”</li>
+        <li>“Who are the people it found? Name person 12 Mom.”</li>
+        <li>“Which trips did we take in 2023, and where?”</li>
+        <li>“Move all screenshots older than a year to the trash, after showing me.”</li>
+        <li>“Scan D:\Photos again tonight and tell me what's new.”</li>
+      </ul>
+      <ul data-l="zh">
+        <li>“找去年三月的收据照片。”</li>
+        <li>“找到了哪些人？把 12 号命名为妈妈。”</li>
+        <li>“2023 年我们去了哪些地方旅行？”</li>
+        <li>“把一年前的截图都移到回收站，先给我看看。”</li>
+        <li>“今晚再扫一遍 D:\Photos，告诉我有什么新的。”</li>
+      </ul>
+      <div class="note" data-l="en">Claude Code asks before it runs a command (unless you allow it), and KairoPhoto itself never deletes: “trash” moves files to your trash folder, and CLAUDE.md tells Claude to show you a dry run and wait for your yes.</div>
+      <div class="note" data-l="zh">Claude Code 运行命令前会征求你的同意（除非你允许它直接运行），而 KairoPhoto 本身从不删除文件：“删除”只是移到你的回收站目录；CLAUDE.md 也要求 Claude 先给你看预演、等你点头。</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="commands"><div class="wrap">
+  <h2><span data-l="en">Commands</span><span data-l="zh">命令</span></h2>
+  <p class="sub" data-l="en">Every command takes <code>--json</code> (one JSON document, for scripts and agents) and <code>--data &lt;folder&gt;</code> (another catalogue).</p>
+  <p class="sub" data-l="zh">每个命令都支持 <code>--json</code>（输出一个 JSON 文档，给脚本和 AI 代理用）和 <code>--data &lt;目录&gt;</code>（使用另一个目录库）。</p>
+  <table>
+    <tr><th data-l="en">Command</th><th data-l="zh">命令</th><th data-l="en">What it does</th><th data-l="zh">作用</th></tr>
+    <tr><td><code>scan &lt;folder&gt;…</code></td><td data-l="en">scan folders (new and changed files only), then the AI</td><td data-l="zh">扫描文件夹（只处理新增和改动的），然后 AI 分析</td></tr>
+    <tr><td><code>status</code></td><td data-l="en">what the catalogue holds</td><td data-l="zh">目录库概况</td></tr>
+    <tr><td><code>dupes</code></td><td data-l="en">duplicate groups and the one to keep</td><td data-l="zh">重复组，每组推荐保留哪张</td></tr>
+    <tr><td><code>query --suggest</code></td><td data-l="en">what is suggested for deletion, and why</td><td data-l="zh">建议删除的文件和理由</td></tr>
+    <tr><td><code>search "…"</code></td><td data-l="en">pictures by what they show</td><td data-l="zh">按画面内容搜索</td></tr>
+    <tr><td><code>people</code> · <code>events</code> · <code>places</code></td><td data-l="en">persons, events, places</td><td data-l="zh">人物、事件、地点</td></tr>
+    <tr><td><code>trash &lt;id&gt;… --dry-run</code></td><td data-l="en">move to the trash folder (preview first)</td><td data-l="zh">移到回收站目录（先预演）</td></tr>
+    <tr><td><code>restore &lt;id&gt;…</code></td><td data-l="en">bring files back</td><td data-l="zh">从回收站恢复</td></tr>
+    <tr><td><code>serve</code></td><td data-l="en">the web page on your network</td><td data-l="zh">内网网页</td></tr>
+    <tr><td><code>doctor</code></td><td data-l="en">check the setup</td><td data-l="zh">检查环境</td></tr>
+  </table>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary><span data-l="en">Does anything get uploaded?</span><span data-l="zh">会上传照片吗？</span></summary>
+    <p data-l="en">No. KairoPhoto runs on your PC, AI included (OpenVINO on the CPU, or an Intel GPU). The web page is served from your PC to your own network. If you use Claude Code, what Claude reads (command output, file names) goes to Claude, as with any Claude Code session.</p>
+    <p data-l="zh">不会。KairoPhoto 在你的电脑上运行，AI 也是（OpenVINO，用 CPU 或 Intel 显卡）。网页由你的电脑提供给家里的网络。如果用 Claude Code，Claude 读到的内容（命令输出、文件名）会发给 Claude，和平时用 Claude Code 一样。</p></details>
+  <details><summary><span data-l="en">Which formats?</span><span data-l="zh">支持哪些格式？</span></summary>
+    <p data-l="en">JPEG, HEIC/HEIF (iPhone), PNG, WebP; with ffmpeg (get-ffmpeg.ps1) also videos (MOV, MP4, …), GIF, BMP, TIFF.</p>
+    <p data-l="zh">JPEG、HEIC/HEIF（iPhone）、PNG、WebP；装了 ffmpeg（运行 get-ffmpeg.ps1）还支持视频（MOV、MP4 等）和 GIF、BMP、TIFF。</p></details>
+  <details><summary><span data-l="en">How fast is it?</span><span data-l="zh">有多快？</span></summary>
+    <p data-l="en">Scanning: over 100 photos a second (the disk is usually the limit). The AI: 8 to 10 pictures a second on a 6-core CPU, once per picture. 60,000 photos: about 2 hours for the AI, after which everything is instant.</p>
+    <p data-l="zh">扫描：每秒 100 多张（通常卡在硬盘速度）。AI：6 核 CPU 每秒 8–10 张，每张只做一次。6 万张大约 2 小时，之后一切都是即时的。</p></details>
+  <details><summary><span data-l="en">I use Lomorage.</span><span data-l="zh">我用 Lomorage。</span></summary>
+    <p data-l="en">Point KairoPhoto at the drive: it recognises Lomorage libraries and skips their preview thumbnails. Deleting from KairoPhoto does not tell Lomorage, though: if you keep using Lomorage, delete there.</p>
+    <p data-l="zh">直接扫整个盘：它认得 Lomorage 照片库，会跳过它的缩略图目录。不过在 KairoPhoto 里删除，Lomorage 并不知道；如果还在用 Lomorage，建议在 Lomorage 里删。</p></details>
+  <details><summary><span data-l="en">Can I use it without Claude Code?</span><span data-l="zh">不用 Claude Code 也能用吗？</span></summary>
+    <p data-l="en">Yes: the commands and the web page are all there is. Claude Code is a convenient way to drive it from afar.</p>
+    <p data-l="zh">可以：命令和网页就是全部功能。Claude Code 只是方便你远程使唤它。</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span data-l="en">KairoPhoto is free to use (binary distribution). It includes third-party software listed in THIRD_PARTY_NOTICES.txt in the download. Place names © <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Claude and Claude Code are products of Anthropic; KairoPhoto is not made by Anthropic.</span>
+  <span data-l="zh">KairoPhoto 免费使用（仅提供二进制）。所含第三方软件见下载包中的 THIRD_PARTY_NOTICES.txt。地名数据 © <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）。Claude 和 Claude Code 是 Anthropic 的产品；KairoPhoto 并非 Anthropic 出品。</span>
+</div></footer>
+
+<script>
+// the language: ?lang=, then the one chosen here, then the browser's
+(function () {
+  const q = new URLSearchParams(location.search).get("lang");
+  let l = q;
+  if (l !== "zh" && l !== "en") { try { l = localStorage.getItem("kp.site.lang"); } catch (e) {} }
+  if (l !== "zh" && l !== "en") l = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  set(l);
+  document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { set(b.dataset.set); try { localStorage.setItem("kp.site.lang", b.dataset.set); } catch (e) {} });
+  function set(lang) {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = lang === "zh" ? "KairoPhoto：在自己电脑上整理照片" : "KairoPhoto: tidy your photos on your own PC";
+    document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.set === lang));
+    // the screenshots in the same language
+    document.querySelectorAll("img.sw").forEach(i => { i.src = `img/${lang}-${i.dataset.src}.webp`; i.loading = "lazy"; });
+  }
+})();
+</script>
+</body>
+</html>
