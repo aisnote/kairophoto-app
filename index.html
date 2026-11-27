@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KairoPhoto</title>
-<meta name="description" content="KairoPhoto: find duplicate and bad photos, sort 100,000 pictures by people, places and events, on your own Windows PC; drive it from your phone with Claude Code.">
+<meta name="description" content="KairoPhoto: find duplicate and bad photos, sort 100,000 pictures by people, places and events, on your own Windows or Linux PC; drive it from your phone with Claude Code.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234c8dff'/%3E%3Cpath d='M6 23l7-9 5 6 3-4 5 7z' fill='white'/%3E%3Ccircle cx='22' cy='10' r='3' fill='white'/%3E%3C/svg%3E">
 <style>
 :root { --bg:#ffffff; --bg2:#f4f6f9; --card:#ffffff; --text:#1b1f26; --dim:#5b6573; --line:#e2e6ec; --acc:#2f6fe4; --acc2:#e8f0ff; --code:#f1f3f7; --ok:#1d9c63; --warn:#d9534f; }
@@ -59,6 +59,8 @@ ol.steps > li::before { content:counter(s); position:absolute; left:0; top:0; wi
 ol.steps > li p { margin:4px 0 8px; color:var(--dim); }
 pre, code { font-family:ui-monospace, "Cascadia Mono", Consolas, monospace; font-size:14px; }
 code { background:var(--code); padding:1px 6px; border-radius:5px; }
+p code, .note code { overflow-wrap:anywhere; }   /* long file names break instead of widening the page on a phone */
+ol.steps > li, pre, .cols > * { min-width:0; }   /* grid items may shrink below their longest line */
 pre { background:var(--code); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; margin:6px 0 10px; line-height:1.5; }
 pre code { background:none; padding:0; }
 .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
@@ -112,10 +114,11 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
       照片不离开你的电脑；配合 Claude Code，人在外面也能用一句话让它干活。</p>
     <div class="btns">
       <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/latest">⬇ <span data-l="en">Download for Windows</span><span data-l="zh">下载 Windows 版</span></a>
+      <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.4.0-linux">⬇ <span data-l="en">Download for Linux</span><span data-l="zh">下载 Linux 版</span></a>
       <a class="btn" href="#claude"><span data-l="en">Use it with Claude Code</span><span data-l="zh">配合 Claude Code 使用</span></a>
     </div>
-    <p class="small" data-l="en">Windows 10 / 11, 64-bit · free · runs offline · AI on your CPU (OpenVINO)</p>
-    <p class="small" data-l="zh">Windows 10 / 11 64 位 · 免费 · 离线运行 · AI 在本机 CPU 上运行（OpenVINO）</p>
+    <p class="small" data-l="en">Windows 10 / 11, 64-bit · Linux x86-64 (Ubuntu 22.04+, Debian 12+) · free · runs offline · AI on your CPU (OpenVINO), or on an NVIDIA GPU on Linux</p>
+    <p class="small" data-l="zh">Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免费 · 离线运行 · AI 在本机 CPU 上运行（OpenVINO），Linux 上也可以用 NVIDIA 显卡</p>
   </div>
   <div class="phones">
     <img class="sw" data-src="phone-scroll" alt="">
@@ -153,8 +156,8 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
       <p data-l="en">100+ photos a second when scanning; only new files the next time; a library of 60,000 opens on the phone in 1.5 s.</p>
       <p data-l="zh">扫描每秒 100 多张，再扫只看新文件；6 万张的照片库在手机上 1.5 秒打开。</p></div>
     <div class="card"><div class="ic">🤖</div><h3 data-l="en">Made for agents</h3><h3 data-l="zh">适合 AI 代理使用</h3>
-      <p data-l="en">Every command answers in JSON. Claude Code reads the included CLAUDE.md and knows what to do.</p>
-      <p data-l="zh">每个命令都能输出 JSON。包里带的 CLAUDE.md 让 Claude Code 一看就会用。</p></div>
+      <p data-l="en">Every command answers in JSON. The included AGENTS.md tells Claude Code, Codex and other coding agents what to do.</p>
+      <p data-l="zh">每个命令都能输出 JSON。包里带的 AGENTS.md 让 Claude Code、Codex 等 AI 编程助手一看就会用。</p></div>
   </div>
 </div></section>
 
@@ -194,8 +197,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File get-ffmpeg.ps1   # videos: o
       <p data-l="zh">它会打印带访问令牌的地址：在家里任何手机或电脑上，打开以 192.168.… 开头的那个。</p>
       <pre><code>.\kairophoto serve</code></pre></li>
   </ol>
+  <h3 id="linux"><span data-l="en">On Linux</span><span data-l="zh">在 Linux 上</span></h3>
+  <p data-l="en">Get <code>kairophoto-linux-x64-….tar.xz</code> from <a href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.4.0-linux">the Linux release</a> (Ubuntu 22.04+, Debian 12+, x86-64; no root, no installer). With an NVIDIA card, <code>./get-cuda.sh</code> adds the GPU (about 2 GB, no root; NVIDIA driver 580 or newer): the AI then runs about 15 times faster, and falls back to the CPU by itself when the GPU cannot be used.</p>
+  <p data-l="zh">从 <a href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.4.0-linux">Linux 版发布页</a> 下载 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安装）。有 NVIDIA 显卡的话，运行 <code>./get-cuda.sh</code> 加上显卡支持（约 2 GB，不需要 root；NVIDIA 驱动 580 或更新）：AI 快约 15 倍；显卡用不了时自动改用 CPU。</p>
+  <pre><code>tar -xJf kairophoto-linux-x64-*.tar.xz &amp;&amp; cd kairophoto-linux-x64-*/
+./get-ffmpeg.sh    # videos: once
+./get-cuda.sh      # NVIDIA GPU: optional
+./kairophoto config trash ~/PhotoTrash
+./kairophoto scan ~/Pictures /media/disk
+./kairophoto serve</code></pre>
   <div class="note" data-l="en">The catalogue (database and thumbnails) lives in <code>%LOCALAPPDATA%\KairoPhoto</code>. <code>.\kairophoto doctor</code> checks everything; <code>.\kairophoto --help</code> lists the commands.</div>
   <div class="note" data-l="zh">目录库（数据库和缩略图）在 <code>%LOCALAPPDATA%\KairoPhoto</code>。<code>.\kairophoto doctor</code> 检查一切是否就绪，<code>.\kairophoto --help</code> 列出所有命令。</div>
+  <div class="note" data-l="en">On Linux the catalogue lives in <code>~/.local/share/KairoPhoto</code>; the commands are the same (<code>./kairophoto</code>).</div>
+  <div class="note" data-l="zh">Linux 上目录库在 <code>~/.local/share/KairoPhoto</code>；命令都一样（<code>./kairophoto</code>）。</div>
 </div></section>
 
 <section id="claude" class="alt"><div class="wrap">
@@ -290,20 +304,23 @@ claude</code></pre></li>
 <section id="faq" class="alt"><div class="wrap">
   <h2>FAQ</h2>
   <details><summary><span data-l="en">Does anything get uploaded?</span><span data-l="zh">会上传照片吗？</span></summary>
-    <p data-l="en">No. KairoPhoto runs on your PC, AI included (OpenVINO on the CPU, or an Intel GPU). The web page is served from your PC to your own network. If you use Claude Code, what Claude reads (command output, file names) goes to Claude, as with any Claude Code session.</p>
-    <p data-l="zh">不会。KairoPhoto 在你的电脑上运行，AI 也是（OpenVINO，用 CPU 或 Intel 显卡）。网页由你的电脑提供给家里的网络。如果用 Claude Code，Claude 读到的内容（命令输出、文件名）会发给 Claude，和平时用 Claude Code 一样。</p></details>
+    <p data-l="en">No. KairoPhoto runs on your PC, AI included (OpenVINO on the CPU, or an Intel GPU; on Linux also an NVIDIA GPU). The web page is served from your PC to your own network. If you use Claude Code, what Claude reads (command output, file names) goes to Claude, as with any Claude Code session.</p>
+    <p data-l="zh">不会。KairoPhoto 在你的电脑上运行，AI 也是（OpenVINO，用 CPU 或 Intel 显卡；Linux 上还可以用 NVIDIA 显卡）。网页由你的电脑提供给家里的网络。如果用 Claude Code，Claude 读到的内容（命令输出、文件名）会发给 Claude，和平时用 Claude Code 一样。</p></details>
   <details><summary><span data-l="en">Which formats?</span><span data-l="zh">支持哪些格式？</span></summary>
-    <p data-l="en">JPEG, HEIC/HEIF (iPhone), PNG, WebP; with ffmpeg (get-ffmpeg.ps1) also videos (MOV, MP4, …), GIF, BMP, TIFF.</p>
-    <p data-l="zh">JPEG、HEIC/HEIF（iPhone）、PNG、WebP；装了 ffmpeg（运行 get-ffmpeg.ps1）还支持视频（MOV、MP4 等）和 GIF、BMP、TIFF。</p></details>
+    <p data-l="en">JPEG, HEIC/HEIF (iPhone), PNG, WebP; with ffmpeg (get-ffmpeg.ps1, on Linux get-ffmpeg.sh) also videos (MOV, MP4, …), GIF, BMP, TIFF.</p>
+    <p data-l="zh">JPEG、HEIC/HEIF（iPhone）、PNG、WebP；装了 ffmpeg（运行 get-ffmpeg.ps1，Linux 上是 get-ffmpeg.sh）还支持视频（MOV、MP4 等）和 GIF、BMP、TIFF。</p></details>
   <details><summary><span data-l="en">How fast is it?</span><span data-l="zh">有多快？</span></summary>
-    <p data-l="en">Scanning: over 100 photos a second (the disk is usually the limit). The AI: 8 to 10 pictures a second on a 6-core CPU, once per picture. 60,000 photos: about 2 hours for the AI, after which everything is instant.</p>
-    <p data-l="zh">扫描：每秒 100 多张（通常卡在硬盘速度）。AI：6 核 CPU 每秒 8–10 张，每张只做一次。6 万张大约 2 小时，之后一切都是即时的。</p></details>
+    <p data-l="en">Scanning: over 100 photos a second (the disk is usually the limit). The AI: 8 to 10 pictures a second on a 6-core CPU, once per picture. 60,000 photos: about 2 hours for the AI, after which everything is instant. With an NVIDIA GPU on Linux: about 1,300 pictures a second (measured on an RTX 5090), so 60,000 in under a minute.</p>
+    <p data-l="zh">扫描：每秒 100 多张（通常卡在硬盘速度）。AI：6 核 CPU 每秒 8–10 张，每张只做一次。6 万张大约 2 小时，之后一切都是即时的。Linux 上用 NVIDIA 显卡：每秒约 1,300 张（RTX 5090 实测），6 万张不到一分钟。</p></details>
   <details><summary><span data-l="en">I use Lomorage.</span><span data-l="zh">我用 Lomorage。</span></summary>
     <p data-l="en">Point KairoPhoto at the drive: it recognises Lomorage libraries and skips their preview thumbnails. Deleting from KairoPhoto does not tell Lomorage, though: if you keep using Lomorage, delete there.</p>
     <p data-l="zh">直接扫整个盘：它认得 Lomorage 照片库，会跳过它的缩略图目录。不过在 KairoPhoto 里删除，Lomorage 并不知道；如果还在用 Lomorage，建议在 Lomorage 里删。</p></details>
+  <details><summary><span data-l="en">Which AI agents can use it?</span><span data-l="zh">哪些 AI 助手能用它？</span></summary>
+    <p data-l="en">Any coding agent that runs commands in a folder. The download has an <code>AGENTS.md</code> with the rules (dry run before moving anything, wait for your go-ahead) and every command: <a href="https://github.com/openai/codex">Codex</a> reads it directly, Claude Code through the included <code>CLAUDE.md</code>. Both were tried on a test library: asked in Chinese for “sunsets by the sea”, each ran the search and answered. Open a terminal in the KairoPhoto folder and run <code>codex</code> or <code>claude</code>. Codex runs commands in a sandbox by default, and KairoPhoto writes outside the folder (its catalogue, the trash folder): give it that access, or keep the catalogue inside the folder with <code>--data</code>.</p>
+    <p data-l="zh">能在文件夹里运行命令的 AI 编程助手都可以。下载包里有一份 <code>AGENTS.md</code>，写着规则（移动文件前先演练、等你同意）和所有命令：<a href="https://github.com/openai/codex">Codex</a> 直接读它，Claude Code 通过包里的 <code>CLAUDE.md</code> 读到它。两个都在测试照片库上实测过：用中文让它们找“海边日落的照片”，都自己运行了搜索并给出结果。在 KairoPhoto 目录打开终端，运行 <code>codex</code> 或 <code>claude</code> 就行。Codex 默认在沙盒里运行命令，而 KairoPhoto 会写到这个文件夹之外（目录库、回收站目录）：给它这个权限，或者用 <code>--data</code> 把目录库放在这个文件夹里。</p></details>
   <details><summary><span data-l="en">Can I use it without Claude Code?</span><span data-l="zh">不用 Claude Code 也能用吗？</span></summary>
-    <p data-l="en">Yes: the commands and the web page are all there is. Claude Code is a convenient way to drive it from afar.</p>
-    <p data-l="zh">可以：命令和网页就是全部功能。Claude Code 只是方便你远程使唤它。</p></details>
+    <p data-l="en">Yes: the commands and the web page are all there is. Claude Code (or Codex) is a convenient way to drive it by just asking; Claude Code's Remote Control also lets you do that from your phone.</p>
+    <p data-l="zh">可以：命令和网页就是全部功能。Claude Code（或 Codex）只是让你说一句话就能使唤它；Claude Code 的远程控制还能让你在手机上用。</p></details>
 </div></section>
 
 <footer><div class="wrap">
