@@ -114,7 +114,7 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
       照片不离开你的电脑；配合 Claude Code，人在外面也能用一句话让它干活。</p>
     <div class="btns">
       <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/latest">⬇ <span data-l="en">Download for Windows</span><span data-l="zh">下载 Windows 版</span></a>
-      <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.4.0-linux">⬇ <span data-l="en">Download for Linux</span><span data-l="zh">下载 Linux 版</span></a>
+      <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.5.0-linux">⬇ <span data-l="en">Download for Linux</span><span data-l="zh">下载 Linux 版</span></a>
       <a class="btn" href="#claude"><span data-l="en">Use it with Claude Code</span><span data-l="zh">配合 Claude Code 使用</span></a>
     </div>
     <p class="small" data-l="en">Windows 10 / 11, 64-bit · Linux x86-64 (Ubuntu 22.04+, Debian 12+) · free · runs offline · AI on your CPU (OpenVINO), or on an NVIDIA GPU on Linux</p>
@@ -198,8 +198,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File get-ffmpeg.ps1   # videos: o
       <pre><code>.\kairophoto serve</code></pre></li>
   </ol>
   <h3 id="linux"><span data-l="en">On Linux</span><span data-l="zh">在 Linux 上</span></h3>
-  <p data-l="en">Get <code>kairophoto-linux-x64-….tar.xz</code> from <a href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.4.0-linux">the Linux release</a> (Ubuntu 22.04+, Debian 12+, x86-64; no root, no installer). With an NVIDIA card, <code>./get-cuda.sh</code> adds the GPU (about 2 GB, no root; NVIDIA driver 580 or newer): the AI then runs about 15 times faster, and falls back to the CPU by itself when the GPU cannot be used.</p>
-  <p data-l="zh">从 <a href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.4.0-linux">Linux 版发布页</a> 下载 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安装）。有 NVIDIA 显卡的话，运行 <code>./get-cuda.sh</code> 加上显卡支持（约 2 GB，不需要 root；NVIDIA 驱动 580 或更新）：AI 快约 15 倍；显卡用不了时自动改用 CPU。</p>
+  <p data-l="en">Get <code>kairophoto-linux-x64-….tar.xz</code> from <a href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.5.0-linux">the Linux release</a> (Ubuntu 22.04+, Debian 12+, x86-64; no root, no installer). With an NVIDIA card, <code>./get-cuda.sh</code> adds the GPU (about 2 GB, no root; NVIDIA driver 580 or newer): the AI then runs about 15 times faster, and falls back to the CPU by itself when the GPU cannot be used.</p>
+  <p data-l="zh">从 <a href="https://github.com/aisnote/kairophoto-app/releases/tag/v0.5.0-linux">Linux 版发布页</a> 下载 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安装）。有 NVIDIA 显卡的话，运行 <code>./get-cuda.sh</code> 加上显卡支持（约 2 GB，不需要 root；NVIDIA 驱动 580 或更新）：AI 快约 15 倍；显卡用不了时自动改用 CPU。</p>
   <pre><code>tar -xJf kairophoto-linux-x64-*.tar.xz &amp;&amp; cd kairophoto-linux-x64-*/
 ./get-ffmpeg.sh    # videos: once
 ./get-cuda.sh      # NVIDIA GPU: optional
