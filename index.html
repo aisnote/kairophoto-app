@@ -51,6 +51,17 @@ h3 { font-size:19px; margin:0 0 6px; }
 .gallery img { width:100%; border-radius:16px; border:5px solid #11141a; }
 .gallery figcaption { font-size:14px; color:var(--dim); margin-top:6px; }
 .desk { margin-top:24px; }
+.jgrid { display:grid; grid-template-columns:300px 1fr; gap:40px; align-items:start; }
+.jgrid video { width:100%; aspect-ratio:9/16; border-radius:22px; border:6px solid #11141a; background:#0a111d; box-shadow:0 12px 40px rgba(0,0,0,.25); display:block; }
+.jgrid > div { min-width:0; }
+.jlist { margin:0; padding-left:20px; }
+.jlist li { margin-bottom:10px; }
+.jlist li b { color:var(--text); }
+.jstills { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:28px; max-width:760px; }
+.jstills figure { margin:0; text-align:center; }
+.jstills img { width:100%; border-radius:14px; border:4px solid #11141a; }
+.jstills figcaption { font-size:14px; color:var(--dim); margin-top:6px; }
+@media (max-width: 860px) { .jgrid { grid-template-columns:1fr; } .jgrid video { max-width:300px; margin:0 auto; } }
 .desk img { width:100%; border-radius:12px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.18); }
 ol.steps { counter-reset:s; list-style:none; padding:0; margin:0; }
 ol.steps > li { counter-increment:s; position:relative; padding:0 0 22px 52px; }
@@ -94,6 +105,7 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
   <a class="brand" href="#"><i></i>KairoPhoto</a>
   <div class="links">
     <a href="#features"><span data-l="en">Features</span><span data-l="zh">功能</span></a>
+    <a href="#journey"><span data-l="en">Journey film</span><span data-l="zh">旅程视频</span></a>
     <a href="#start"><span data-l="en">Get started</span><span data-l="zh">开始使用</span></a>
     <a href="#claude"><span data-l="en">With Claude Code</span><span data-l="zh">用 Claude Code 遥控</span></a>
     <a href="#commands"><span data-l="en">Commands</span><span data-l="zh">命令</span></a>
@@ -174,6 +186,43 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
     <figure><img class="sw" data-src="phone-viewer" alt=""><figcaption data-l="en">Open, download, trash</figcaption><figcaption data-l="zh">看大图、下载、删除</figcaption></figure>
   </div>
   <div class="desk"><img class="sw" data-src="desktop-viewer" alt=""></div>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <h2><span data-l="en">The journey film</span><span data-l="zh">旅程视频</span></h2>
+  <p class="sub" data-l="en">Your trips of the last years as a short animated map, ready for Instagram, TikTok or X. Made on your PC from your own catalogue, in a minute or two.</p>
+  <p class="sub" data-l="zh">把过去几年去过的地方做成一段地图动画，直接发朋友圈、小红书、抖音、Instagram。在你的电脑上用自己的照片库生成，一般一两分钟。</p>
+  <div class="jgrid">
+    <video class="swv" data-src="journey" controls playsinline preload="none"></video>
+    <div>
+      <ul class="jlist" data-l="en">
+        <li><b>From place to place.</b> The route drawn flight by flight, the year, each place with its dates and a few photos; the whole route and the totals at the end.</li>
+        <li><b>Any time span.</b> The last 3 months to 20 years, or the months you choose.</li>
+        <li><b>Private by default.</b> Where you live never shows. The photos are landscapes and places only, never documents, cards or screens, and by default nobody is in them: faces and whole people (from behind, far away) are both looked for.</li>
+        <li><b>Trips, not dots.</b> Each year's largest trip first; places named after the city they are in ("Tokyo", not the district).</li>
+        <li><b>Music.</b> One of 4 CC0 tracks that come with it, your own music file, or none; a soft whoosh and pop for the flights and photos.</li>
+        <li>Portrait 9:16, square or landscape; Chinese or English; how long the photos stay is up to you.</li>
+      </ul>
+      <ul class="jlist" data-l="zh">
+        <li><b>一站站飞过去。</b>路线一段段画出来，显示年份、每个地方的日期和几张照片，结尾是整条路线和统计。</li>
+        <li><b>时间随你选。</b>过去 3 个月到 20 年，或者自选起止年月。</li>
+        <li><b>默认保护隐私。</b>常住地不会出现；照片只用风景、场所类，不会出现文档、卡片、屏幕；默认照片里没有人——人脸和整个人（背影、远处的人）都会检测。</li>
+        <li><b>按一次次旅行来选。</b>每年最大的那次旅行先进；地名用所在的大城市（“东京”而不是街区名）。</li>
+        <li><b>背景音乐。</b>内置 4 首 CC0 音乐，也可以用自己的音乐，或者不要；飞行和照片出现时有轻微音效。</li>
+        <li>竖屏 9:16、方形或横屏；中文或英文；每站照片停留多久可以调。</li>
+      </ul>
+      <p data-l="en">On the web page: <b>Places › Make the film</b>. On the command line:</p>
+      <p data-l="zh">网页上：<b>地点 › 生成旅程视频</b>。命令行：</p>
+      <pre><code>.\kairophoto journey --years 5 --video journey.mp4 --music road</code></pre>
+      <div class="note" data-l="en">The film is rendered by <a href="https://github.com/aisnote/kairoframe">KairoFrame</a>, installed separately (one line, see its page). The pictures in this film are made up for this page.</div>
+      <div class="note" data-l="zh">视频由 <a href="https://github.com/aisnote/kairoframe">KairoFrame</a> 生成，需要另外安装（一行命令，见它的页面）。这段示例视频里的照片是为本页生成的。</div>
+    </div>
+  </div>
+  <div class="jstills">
+    <figure><img class="sw" data-src="journey-stop" alt=""><figcaption data-l="en">A stop: the place, then its photos</figcaption><figcaption data-l="zh">到达一站：先看地点，再看照片</figcaption></figure>
+    <figure><img class="sw" data-src="journey-flight" alt=""><figcaption data-l="en">The flight to the next one</figcaption><figcaption data-l="zh">飞往下一站</figcaption></figure>
+    <figure><img class="sw" data-src="journey-end" alt=""><figcaption data-l="en">The whole route at the end</figcaption><figcaption data-l="zh">结尾：整条路线和统计</figcaption></figure>
+  </div>
 </div></section>
 
 <section id="start"><div class="wrap">
@@ -300,6 +349,7 @@ claude</code></pre></li>
     <tr><td><code>restore &lt;id&gt;…</code></td><td data-l="en">bring files back</td><td data-l="zh">从回收站恢复</td></tr>
     <tr><td><code>serve</code></td><td data-l="en">the web page on your network</td><td data-l="zh">内网网页</td></tr>
     <tr><td><code>doctor</code></td><td data-l="en">check the setup</td><td data-l="zh">检查环境</td></tr>
+    <tr><td><code>journey --video f.mp4</code></td><td data-l="en">the journey film: your trips as an animated map (needs KairoFrame)</td><td data-l="zh">旅程视频：把旅行做成地图动画（需要 KairoFrame）</td></tr>
     <tr><td><code>errors</code></td><td data-l="en">what went wrong (unreadable files, files gone, the AI), by cause, with what to do</td><td data-l="zh">哪里出了错（读不了的文件、不见了的文件、AI），按原因归类，附处理办法</td></tr>
   </table>
 </div></section>
@@ -346,6 +396,8 @@ claude</code></pre></li>
     document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.set === lang));
     // the screenshots in the same language
     document.querySelectorAll("img.sw").forEach(i => { i.src = `img/${lang}-${i.dataset.src}.webp`; i.loading = "lazy"; });
+    // the demo film too (loaded only when played)
+    document.querySelectorAll("video.swv").forEach(v => { v.poster = `img/${lang}-${v.dataset.src}-poster.webp`; v.src = `img/${lang}-${v.dataset.src}.mp4`; });
   }
 })();
 </script>
