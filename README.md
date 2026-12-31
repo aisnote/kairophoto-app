@@ -10,7 +10,7 @@ your phone. Nothing leaves your computer. Drive it from anywhere with Claude Cod
 - Download / 下载: [Releases](https://github.com/aisnote/kairophoto-app/releases/latest) (Windows 10/11, 64-bit)
 - How to use / 使用说明: https://aisnote.github.io/kairophoto-app/
 
-- Source code / 源代码: https://github.com/aisnote/kairophoto (MIT)
+- Source code / 源代码: https://github.com/aisnote/kairophoto (AGPL-3.0; v0.6.0 and earlier MIT / 及更早版本为 MIT; commercial licence / 商业授权: https://github.com/aisnote/kairophoto/issues)
 
 This repository holds the program's page and its releases; the source code is in aisnote/kairophoto.
 本仓库放介绍页面和安装包；源代码在 aisnote/kairophoto。
