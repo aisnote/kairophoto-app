@@ -90,7 +90,7 @@ details summary { cursor:pointer; font-weight:600; }
 details p { color:var(--dim); margin:8px 0 2px; }
 footer { padding:30px 0 50px; color:var(--dim); font-size:14px; border-top:1px solid var(--line); }
 /* one language at a time */
-html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !important; }
+html[lang="en"] [data-l]:not([data-l="en"]), html[lang="zh-CN"] [data-l]:not([data-l="zh"]), html[lang="zh-TW"] [data-l]:not([data-l="tw"]), html[lang="ja"] [data-l]:not([data-l="ja"]) { display:none !important; }
 @media (max-width: 860px) {
   .hero .wrap, .cols { grid-template-columns:1fr; }
   .hero h1 { font-size:34px; }
@@ -104,35 +104,42 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
 <nav><div class="wrap">
   <a class="brand" href="#"><i></i>KairoPhoto</a>
   <div class="links">
-    <a href="#features"><span data-l="en">Features</span><span data-l="zh">功能</span></a>
-    <a href="#journey"><span data-l="en">Journey film</span><span data-l="zh">旅程视频</span></a>
-    <a href="#start"><span data-l="en">Get started</span><span data-l="zh">开始使用</span></a>
-    <a href="#claude"><span data-l="en">With Claude Code</span><span data-l="zh">用 Claude Code 遥控</span></a>
-    <a href="#commands"><span data-l="en">Commands</span><span data-l="zh">命令</span></a>
+    <a href="#features"><span data-l="en">Features</span><span data-l="zh">功能</span><span data-l="tw">功能</span><span data-l="ja">機能</span></a>
+    <a href="#journey"><span data-l="en">Journey film</span><span data-l="zh">旅程视频</span><span data-l="tw">旅程影片</span><span data-l="ja">旅の動画</span></a>
+    <a href="#start"><span data-l="en">Get started</span><span data-l="zh">开始使用</span><span data-l="tw">開始使用</span><span data-l="ja">はじめ方</span></a>
+    <a href="#claude"><span data-l="en">With Claude Code</span><span data-l="zh">用 Claude Code 遥控</span><span data-l="tw">用 Claude Code 遙控</span><span data-l="ja">Claude Code で操作</span></a>
+    <a href="#commands"><span data-l="en">Commands</span><span data-l="zh">命令</span><span data-l="tw">命令</span><span data-l="ja">コマンド</span></a>
     <a href="#faq">FAQ</a>
-    <a href="https://github.com/aisnote/kairophoto"><span data-l="en">Source</span><span data-l="zh">源码</span></a>
+    <a href="https://github.com/aisnote/kairophoto"><span data-l="en">Source</span><span data-l="zh">源码</span><span data-l="tw">原始碼</span><span data-l="ja">ソース</span></a>
   </div>
   <span class="sp"></span>
-  <div class="lang"><button data-set="zh">中文</button><button data-set="en">EN</button></div>
+  <div class="lang"><button data-set="zh">简</button><button data-set="tw">繁</button><button data-set="ja">日</button><button data-set="en">EN</button></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
     <h1 data-l="en">Clean up and find 100,000 photos, on your own PC</h1>
     <h1 data-l="zh">在自己的电脑上，整理和查找十万张照片</h1>
+    <h1 data-l="tw">在自己的電腦上，整理和尋找十萬張照片</h1>
+    <h1 data-l="ja">自分のパソコンで、10 万枚の写真を整理して探す</h1>
     <p class="lead" data-l="en">KairoPhoto finds duplicates, near duplicates and shots you would delete, sorts your pictures by people, places
       and events, and lets you browse and tidy them from your phone. Nothing leaves your computer, and with Claude Code you
       can run it all from anywhere by just asking.</p>
     <p class="lead" data-l="zh">KairoPhoto 找出重复、近似重复和该删的照片，按人物、地点、事件整理，在手机上就能浏览和清理。
       照片不离开你的电脑；配合 Claude Code，人在外面也能用一句话让它干活。</p>
+    <p class="lead" data-l="tw">KairoPhoto 找出重複、近似重複和該刪的照片，按人物、地點、事件整理，在手機上就能瀏覽和清理。
+      照片不離開你的電腦；配合 Claude Code，人在外面也能用一句話讓它幹活。</p>
+    <p class="lead" data-l="ja">KairoPhoto は、重複した写真、よく似た写真、消してよい写真を見つけ、人物・場所・イベントごとに整理します。スマホから見て片付けられます。写真がパソコンの外に出ることはありません。Claude Code と組み合わせれば、外出先からひとこと頼むだけで動かせます。</p>
     <div class="btns">
-      <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/latest">⬇ <span data-l="en">Download for Windows</span><span data-l="zh">下载 Windows 版</span></a>
-      <a class="btn" href="#linux"><span data-l="en">Linux: build from source</span><span data-l="zh">Linux 版：从源码构建</span></a>
-      <a class="btn" href="#claude"><span data-l="en">Use it with Claude Code</span><span data-l="zh">配合 Claude Code 使用</span></a>
-      <a class="btn" href="https://github.com/aisnote/kairophoto"><span data-l="en">Source code (AGPL-3.0)</span><span data-l="zh">源代码（AGPL-3.0）</span></a>
+      <a class="btn pri" href="https://github.com/aisnote/kairophoto-app/releases/latest">⬇ <span data-l="en">Download for Windows</span><span data-l="zh">下载 Windows 版</span><span data-l="tw">下載 Windows 版</span><span data-l="ja">Windows 版をダウンロード</span></a>
+      <a class="btn" href="#linux"><span data-l="en">Linux: build from source</span><span data-l="zh">Linux 版：从源码构建</span><span data-l="tw">Linux 版：從原始碼建置</span><span data-l="ja">Linux 版：ソースからビルド</span></a>
+      <a class="btn" href="#claude"><span data-l="en">Use it with Claude Code</span><span data-l="zh">配合 Claude Code 使用</span><span data-l="tw">配合 Claude Code 使用</span><span data-l="ja">Claude Code と使う</span></a>
+      <a class="btn" href="https://github.com/aisnote/kairophoto"><span data-l="en">Source code (AGPL-3.0)</span><span data-l="zh">源代码（AGPL-3.0）</span><span data-l="tw">原始碼（AGPL-3.0）</span><span data-l="ja">ソースコード（AGPL-3.0）</span></a>
     </div>
-    <p class="small" data-l="en">v0.8.0 · Windows 10 / 11, 64-bit · Linux x86-64 (Ubuntu 22.04+, Debian 12+) · free and open source (AGPL-3.0) · runs offline · AI on your CPU (OpenVINO), or on an NVIDIA GPU on Linux</p>
-    <p class="small" data-l="zh">v0.8.0 · Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免费开源（AGPL-3.0）· 离线运行 · AI 在本机 CPU 上运行（OpenVINO），Linux 上也可以用 NVIDIA 显卡</p>
+    <p class="small" data-l="en">v0.9.0 · Windows 10 / 11, 64-bit · Linux x86-64 (Ubuntu 22.04+, Debian 12+) · free and open source (AGPL-3.0) · runs offline · AI on your CPU (OpenVINO), or on an NVIDIA GPU on Linux</p>
+    <p class="small" data-l="zh">v0.9.0 · Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免费开源（AGPL-3.0）· 离线运行 · AI 在本机 CPU 上运行（OpenVINO），Linux 上也可以用 NVIDIA 显卡</p>
+    <p class="small" data-l="tw">v0.9.0 · Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免費開源（AGPL-3.0）· 離線執行 · AI 在本機 CPU 上執行（OpenVINO），Linux 上也可以用 NVIDIA 顯示卡</p>
+    <p class="small" data-l="ja">v0.9.0 · Windows 10 / 11（64 ビット）· Linux x86-64（Ubuntu 22.04+、Debian 12+）· 無料のオープンソース（AGPL-3.0）· オフラインで動作 · AI はパソコンの CPU で動作（OpenVINO）、Linux では NVIDIA の GPU も使えます</p>
   </div>
   <div class="phones">
     <img class="sw" data-src="phone-scroll" alt="">
@@ -141,57 +148,81 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
 </div></header>
 
 <section id="features"><div class="wrap">
-  <h2><span data-l="en">What it does</span><span data-l="zh">能做什么</span></h2>
+  <h2><span data-l="en">What it does</span><span data-l="zh">能做什么</span><span data-l="tw">能做什麼</span><span data-l="ja">できること</span></h2>
   <p class="sub" data-l="en">Point it at your photo folders (a PC drive, an external disk, a Lomorage library). It reads, never writes.</p>
   <p class="sub" data-l="zh">把它指向照片目录（电脑硬盘、移动硬盘、Lomorage 照片库都行）。只读取，不修改。</p>
+  <p class="sub" data-l="tw">把它指向照片目錄（電腦硬碟、外接硬碟、Lomorage 照片庫都行）。只讀取，不修改。</p>
+  <p class="sub" data-l="ja">写真のフォルダー（パソコンのドライブ、外付けディスク、Lomorage のライブラリ）を指定するだけ。読み取るだけで、書き換えません。</p>
   <div class="grid">
-    <div class="card"><div class="ic">🧹</div><h3 data-l="en">Duplicates, the best kept</h3><h3 data-l="zh">重复照片，留下最好的</h3>
+    <div class="card"><div class="ic">🧹</div><h3 data-l="en">Duplicates, the best kept</h3><h3 data-l="zh">重复照片，留下最好的</h3><h3 data-l="tw">重複照片，留下最好的</h3><h3 data-l="ja">重複写真は、いちばん良い 1 枚を</h3>
       <p data-l="en">Exact copies, re-saves and burst shots; in each group the sharpest, largest one is the one to keep.</p>
-      <p data-l="zh">完全相同的、重新保存的、连拍的；每组推荐保留最清晰、分辨率最高的那张。</p></div>
-    <div class="card"><div class="ic">🗑️</div><h3 data-l="en">Shots you would delete</h3><h3 data-l="zh">该删的照片</h3>
+      <p data-l="zh">完全相同的、重新保存的、连拍的；每组推荐保留最清晰、分辨率最高的那张。</p>
+      <p data-l="tw">完全相同的、重新儲存的、連拍的；每組推薦保留最清晰、解析度最高的那張。</p>
+      <p data-l="ja">完全に同じもの、保存し直したもの、連写。各グループで、いちばん鮮明で大きい 1 枚を残すようにすすめます。</p></div>
+    <div class="card"><div class="ic">🗑️</div><h3 data-l="en">Shots you would delete</h3><h3 data-l="zh">该删的照片</h3><h3 data-l="tw">該刪的照片</h3><h3 data-l="ja">消してよい写真</h3>
       <p data-l="en">Very blurry, taken in the pocket, overexposed, videos under 1.5 s, screenshots, pictures saved from apps.</p>
-      <p data-l="zh">非常模糊的、口袋里误拍的、过曝的、不到 1.5 秒的视频、截图、从 App 保存的图片。</p></div>
-    <div class="card"><div class="ic">🔎</div><h3 data-l="en">Search by what is in it</h3><h3 data-l="zh">按画面内容搜索</h3>
+      <p data-l="zh">非常模糊的、口袋里误拍的、过曝的、不到 1.5 秒的视频、截图、从 App 保存的图片。</p>
+      <p data-l="tw">非常模糊的、口袋裡誤拍的、過曝的、不到 1.5 秒的影片、螢幕截圖、從 App 儲存的圖片。</p>
+      <p data-l="ja">ひどくぼやけたもの、ポケットの中で撮れたもの、露出オーバー、1.5 秒未満の動画、スクリーンショット、アプリから保存した画像。</p></div>
+    <div class="card"><div class="ic">🔎</div><h3 data-l="en">Search by what is in it</h3><h3 data-l="zh">按画面内容搜索</h3><h3 data-l="tw">按畫面內容搜尋</h3><h3 data-l="ja">写っているもので検索</h3>
       <p data-l="en">“sunset at the beach”, “receipt”, “a cat on the sofa”, in English or Chinese; people, landscapes, documents, food, pets sorted for you.</p>
-      <p data-l="zh">“海边的日落”“收据”“沙发上的猫”，中文英文都行；人物、风景、文档、美食、宠物自动分好。</p></div>
-    <div class="card"><div class="ic">🙂</div><h3 data-l="en">People</h3><h3 data-l="zh">人物</h3>
+      <p data-l="zh">“海边的日落”“收据”“沙发上的猫”，中文英文都行；人物、风景、文档、美食、宠物自动分好。</p>
+      <p data-l="tw">「海邊的日落」「收據」「沙發上的貓」，中文英文都行；人物、風景、文件、美食、寵物自動分好。</p>
+      <p data-l="ja">「sunset at the beach」「a cat on the sofa」のように英語か中国語で。「雪山」「夜景」など漢字の言葉なら日本語でも探せます。人物、風景、書類、料理、ペットは自動で分類します。</p></div>
+    <div class="card"><div class="ic">🙂</div><h3 data-l="en">People</h3><h3 data-l="zh">人物</h3><h3 data-l="tw">人物</h3><h3 data-l="ja">人物</h3>
       <p data-l="en">Faces sorted by who they are; name, merge or hide a person.</p>
-      <p data-l="zh">按人脸把照片归到每个人；可以命名、合并、隐藏。</p></div>
-    <div class="card"><div class="ic">📍</div><h3 data-l="en">Places and events</h3><h3 data-l="zh">地点和事件</h3>
+      <p data-l="zh">按人脸把照片归到每个人；可以命名、合并、隐藏。</p>
+      <p data-l="tw">按人臉把照片歸到每個人；可以命名、合併、隱藏。</p>
+      <p data-l="ja">顔で人ごとに写真をまとめます。名前を付ける、統合する、非表示にする、ができます。</p></div>
+    <div class="card"><div class="ic">📍</div><h3 data-l="en">Places and events</h3><h3 data-l="zh">地点和事件</h3><h3 data-l="tw">地點和事件</h3><h3 data-l="ja">場所とイベント</h3>
       <p data-l="en">The town of every picture with GPS (offline), and pictures grouped into outings and trip days.</p>
-      <p data-l="zh">有 GPS 的照片离线标出城市；同一次出游、同一天的照片归成一个事件。</p></div>
-    <div class="card"><div class="ic">📱</div><h3 data-l="en">On your phone</h3><h3 data-l="zh">手机上浏览</h3>
+      <p data-l="zh">有 GPS 的照片离线标出城市；同一次出游、同一天的照片归成一个事件。</p>
+      <p data-l="tw">有 GPS 的照片離線標出城市；同一次出遊、同一天的照片歸成一個事件。</p>
+      <p data-l="ja">GPS のある写真には、オフラインで町の名前を付けます。同じ外出や同じ旅の日の写真は、ひとつのイベントにまとめます。</p></div>
+    <div class="card"><div class="ic">📱</div><h3 data-l="en">On your phone</h3><h3 data-l="zh">手机上浏览</h3><h3 data-l="tw">手機上瀏覽</h3><h3 data-l="ja">スマホで見る</h3>
       <p data-l="en">A web page on your home network: a fast scroll through years of pictures, open, download, move to the trash.</p>
-      <p data-l="zh">家里网络上的网页：快速滚动多年的照片，看大图、下载、移到回收站。</p></div>
-    <div class="card"><div class="ic">🔒</div><h3 data-l="en">Safe</h3><h3 data-l="zh">放心</h3>
+      <p data-l="zh">家里网络上的网页：快速滚动多年的照片，看大图、下载、移到回收站。</p>
+      <p data-l="tw">家裡網路上的網頁：快速滾動多年的照片，看大圖、下載、移到垃圾桶。</p>
+      <p data-l="ja">家のネットワークで開くウェブページです。何年分もの写真をすばやくスクロールし、開く、ダウンロードする、ゴミ箱へ移す、ができます。</p></div>
+    <div class="card"><div class="ic">🔒</div><h3 data-l="en">Safe</h3><h3 data-l="zh">放心</h3><h3 data-l="tw">放心</h3><h3 data-l="ja">安心</h3>
       <p data-l="en">Files are never changed. “Delete” moves them to a trash folder you choose, and they come back with one tap.</p>
-      <p data-l="zh">原文件从不修改。“删除”只是移到你指定的回收站目录，一点就能恢复。</p></div>
-    <div class="card"><div class="ic">⚡</div><h3 data-l="en">Fast</h3><h3 data-l="zh">快</h3>
+      <p data-l="zh">原文件从不修改。“删除”只是移到你指定的回收站目录，一点就能恢复。</p>
+      <p data-l="tw">原始檔案從不修改。「刪除」只是移到你指定的垃圾桶資料夾，一點就能恢復。</p>
+      <p data-l="ja">元のファイルは決して変更しません。「削除」は、指定したゴミ箱フォルダーへ移すだけ。ワンタップで元に戻せます。</p></div>
+    <div class="card"><div class="ic">⚡</div><h3 data-l="en">Fast</h3><h3 data-l="zh">快</h3><h3 data-l="tw">快</h3><h3 data-l="ja">速い</h3>
       <p data-l="en">100+ photos a second when scanning; only new files the next time; a library of 60,000 opens on the phone in 1.5 s.</p>
-      <p data-l="zh">扫描每秒 100 多张，再扫只看新文件；6 万张的照片库在手机上 1.5 秒打开。</p></div>
-    <div class="card"><div class="ic">🤖</div><h3 data-l="en">Made for agents</h3><h3 data-l="zh">适合 AI 代理使用</h3>
+      <p data-l="zh">扫描每秒 100 多张，再扫只看新文件；6 万张的照片库在手机上 1.5 秒打开。</p>
+      <p data-l="tw">掃描每秒 100 多張，再掃只看新檔案；6 萬張的照片庫在手機上 1.5 秒開啟。</p>
+      <p data-l="ja">スキャンは毎秒 100 枚以上。次からは新しいファイルだけを見ます。6 万枚のライブラリが、スマホで 1.5 秒で開きます。</p></div>
+    <div class="card"><div class="ic">🤖</div><h3 data-l="en">Made for agents</h3><h3 data-l="zh">适合 AI 代理使用</h3><h3 data-l="tw">適合 AI 代理使用</h3><h3 data-l="ja">AI エージェント向け</h3>
       <p data-l="en">Every command answers in JSON. The included AGENTS.md tells Claude Code, Codex and other coding agents what to do.</p>
-      <p data-l="zh">每个命令都能输出 JSON。包里带的 AGENTS.md 让 Claude Code、Codex 等 AI 编程助手一看就会用。</p></div>
+      <p data-l="zh">每个命令都能输出 JSON。包里带的 AGENTS.md 让 Claude Code、Codex 等 AI 编程助手一看就会用。</p>
+      <p data-l="tw">每個命令都能輸出 JSON。隨附的 AGENTS.md 讓 Claude Code、Codex 等 AI 程式助手一看就會用。</p>
+      <p data-l="ja">どのコマンドも JSON で答えられます。同梱の AGENTS.md を読めば、Claude Code や Codex などのコーディングエージェントがすぐに使えます。</p></div>
   </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <h2><span data-l="en">How it looks</span><span data-l="zh">长什么样</span></h2>
+  <h2><span data-l="en">How it looks</span><span data-l="zh">长什么样</span><span data-l="tw">長什麼樣</span><span data-l="ja">画面</span></h2>
   <p class="sub" data-l="en">The pictures here are made up for this page.</p>
   <p class="sub" data-l="zh">这里的照片是为本页生成的示例。</p>
+  <p class="sub" data-l="tw">這裡的照片是為本頁生成的範例。</p>
+  <p class="sub" data-l="ja">ここの写真は、このページのために作ったものです。</p>
   <div class="gallery">
-    <figure><img class="sw" data-src="phone-filters" alt=""><figcaption data-l="en">Categories, one tap away</figcaption><figcaption data-l="zh">分类一点就到</figcaption></figure>
-    <figure><img class="sw" data-src="phone-similar" alt=""><figcaption data-l="en">Similar pictures, the one to keep</figcaption><figcaption data-l="zh">相似照片，推荐保留哪张</figcaption></figure>
-    <figure><img class="sw" data-src="phone-events" alt=""><figcaption data-l="en">Events and places</figcaption><figcaption data-l="zh">事件和地点</figcaption></figure>
-    <figure><img class="sw" data-src="phone-viewer" alt=""><figcaption data-l="en">Open, download, trash</figcaption><figcaption data-l="zh">看大图、下载、删除</figcaption></figure>
+    <figure><img class="sw" data-src="phone-filters" alt=""><figcaption data-l="en">Categories, one tap away</figcaption><figcaption data-l="zh">分类一点就到</figcaption><figcaption data-l="tw">分類一點就到</figcaption><figcaption data-l="ja">分類はワンタップで</figcaption></figure>
+    <figure><img class="sw" data-src="phone-similar" alt=""><figcaption data-l="en">Similar pictures, the one to keep</figcaption><figcaption data-l="zh">相似照片，推荐保留哪张</figcaption><figcaption data-l="tw">相似照片，推薦保留哪張</figcaption><figcaption data-l="ja">似た写真と、残すことをすすめる 1 枚</figcaption></figure>
+    <figure><img class="sw" data-src="phone-events" alt=""><figcaption data-l="en">Events and places</figcaption><figcaption data-l="zh">事件和地点</figcaption><figcaption data-l="tw">事件和地點</figcaption><figcaption data-l="ja">イベントと場所</figcaption></figure>
+    <figure><img class="sw" data-src="phone-viewer" alt=""><figcaption data-l="en">Open, download, trash</figcaption><figcaption data-l="zh">看大图、下载、删除</figcaption><figcaption data-l="tw">看大圖、下載、刪除</figcaption><figcaption data-l="ja">開く、ダウンロード、削除</figcaption></figure>
   </div>
   <div class="desk"><img class="sw" data-src="desktop-viewer" alt=""></div>
 </div></section>
 
 <section id="journey"><div class="wrap">
-  <h2><span data-l="en">The journey film</span><span data-l="zh">旅程视频</span></h2>
+  <h2><span data-l="en">The journey film</span><span data-l="zh">旅程视频</span><span data-l="tw">旅程影片</span><span data-l="ja">旅の動画</span></h2>
   <p class="sub" data-l="en">Your trips of the last years as a short animated map, ready for Instagram, TikTok or X. Made on your PC from your own catalogue, in a minute or two.</p>
   <p class="sub" data-l="zh">把过去几年去过的地方做成一段地图动画，直接发朋友圈、小红书、抖音、Instagram。在你的电脑上用自己的照片库生成，一般一两分钟。</p>
+  <p class="sub" data-l="tw">把過去幾年去過的地方做成一段地圖動畫，直接發朋友圈、小紅書、抖音、Instagram。在你的電腦上用自己的照片庫生成，一般一兩分鐘。</p>
+  <p class="sub" data-l="ja">ここ数年の旅を、短い地図のアニメーションにします。Instagram、TikTok、X にそのまま投稿できます。自分のパソコンで、自分の写真から、1〜2 分で作れます。</p>
   <div class="jgrid">
     <video class="swv" data-src="journey" controls playsinline preload="none"></video>
     <div>
@@ -201,7 +232,7 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
         <li><b>Private by default.</b> Where you live never shows. The photos are landscapes and places only, never documents, cards or screens, and by default nobody is in them: faces and whole people (from behind, far away) are both looked for.</li>
         <li><b>Trips, not dots.</b> Each year's largest trip first; places named after the city they are in ("Tokyo", not the district).</li>
         <li><b>Music.</b> One of 4 CC0 tracks that come with it, your own music file, or none; a soft whoosh and pop for the flights and photos.</li>
-        <li>Portrait 9:16, square or landscape; Chinese or English; how long the photos stay is up to you.</li>
+        <li>Portrait 9:16, square or landscape; Chinese (simplified or traditional), Japanese or English; how long the photos stay is up to you.</li>
       </ul>
       <ul class="jlist" data-l="zh">
         <li><b>一站站飞过去。</b>路线一段段画出来，显示年份、每个地方的日期和几张照片，结尾是整条路线和统计。</li>
@@ -209,48 +240,80 @@ html[lang="en"] [data-l="zh"], html[lang="zh-CN"] [data-l="en"] { display:none !
         <li><b>默认保护隐私。</b>常住地不会出现；照片只用风景、场所类，不会出现文档、卡片、屏幕；默认照片里没有人——人脸和整个人（背影、远处的人）都会检测。</li>
         <li><b>按一次次旅行来选。</b>每年最大的那次旅行先进；地名用所在的大城市（“东京”而不是街区名）。</li>
         <li><b>背景音乐。</b>内置 4 首 CC0 音乐，也可以用自己的音乐，或者不要；飞行和照片出现时有轻微音效。</li>
-        <li>竖屏 9:16、方形或横屏；中文或英文；每站照片停留多久可以调。</li>
+        <li>竖屏 9:16、方形或横屏；简体中文、繁体中文、日文或英文；每站照片停留多久可以调。</li>
+      </ul>
+      <ul class="jlist" data-l="tw">
+        <li><b>一站站飛過去。</b>路線一段段畫出來，顯示年份、每個地方的日期和幾張照片，結尾是整條路線和統計。</li>
+        <li><b>時間隨你選。</b>過去 3 個月到 20 年，或者自選起止年月。</li>
+        <li><b>預設保護隱私。</b>常住地不會出現；照片只用風景、場所類，不會出現文件、卡片、螢幕；預設照片裡沒有人——人臉和整個人（背影、遠處的人）都會偵測。</li>
+        <li><b>按一次次旅行來選。</b>每年最大的那次旅行先進；地名用所在的大城市（「東京」而不是街區名）。</li>
+        <li><b>背景音樂。</b>內建 4 首 CC0 音樂，也可以用自己的音樂，或者不要；飛行和照片出現時有輕微音效。</li>
+        <li>直向 9:16、方形或橫向；簡體中文、繁體中文、日文或英文；每站照片停留多久可以調。</li>
+      </ul>
+      <ul class="jlist" data-l="ja">
+        <li><b>場所から場所へ。</b>移動のたびに線が描かれ、年、各地の日付、数枚の写真が出ます。最後に全体のルートと合計を表示します。</li>
+        <li><b>期間は自由。</b>過去 3 か月から 20 年まで。開始と終了の年月を選ぶこともできます。</li>
+        <li><b>はじめからプライバシーを守ります。</b>住んでいる場所は出ません。使うのは風景と場所の写真だけで、書類、カード、画面は使いません。人も写りません。顔だけでなく、後ろ姿や遠くの人も検出します。</li>
+        <li><b>点ではなく、旅ごとに。</b>毎年いちばん大きな旅から選びます。地名は近くの大きな都市の名前です（町名ではなく「東京」）。</li>
+        <li><b>音楽。</b>付属の CC0 の 4 曲、自分の曲、または音楽なし。移動と写真には、小さな効果音が付きます。</li>
+        <li>縦 9:16、正方形、横。日本語、英語、中国語（簡体字・繁体字）。写真を見せる長さも変えられます。</li>
       </ul>
       <p data-l="en">On the web page: <b>Places › Make the film</b>. On the command line:</p>
       <p data-l="zh">网页上：<b>地点 › 生成旅程视频</b>。命令行：</p>
+      <p data-l="tw">網頁上：<b>地點 › 生成旅程影片</b>。命令列：</p>
+      <p data-l="ja">ウェブページでは <b>場所 › 旅の動画を作る</b>。コマンドでは：</p>
       <pre><code>.\kairophoto journey --years 5 --video journey.mp4 --music road</code></pre>
       <div class="note" data-l="en">The film is rendered by <a href="https://github.com/aisnote/kairoframe">KairoFrame</a>, installed separately (one line, see its page). The pictures in this film are made up for this page.</div>
       <div class="note" data-l="zh">视频由 <a href="https://github.com/aisnote/kairoframe">KairoFrame</a> 生成，需要另外安装（一行命令，见它的页面）。这段示例视频里的照片是为本页生成的。</div>
+      <div class="note" data-l="tw">影片由 <a href="https://github.com/aisnote/kairoframe">KairoFrame</a> 生成，需要另外安裝（一行命令，見它的頁面）。這段範例影片裡的照片是為本頁生成的。</div>
+      <div class="note" data-l="ja">動画は <a href="https://github.com/aisnote/kairoframe">KairoFrame</a> が作ります。別にインストールが必要です（1 行で済みます。くわしくはそのページへ）。この見本の動画の写真は、このページのために作ったものです。</div>
     </div>
   </div>
   <div class="jstills">
-    <figure><img class="sw" data-src="journey-stop" alt=""><figcaption data-l="en">A stop: the place, then its photos</figcaption><figcaption data-l="zh">到达一站：先看地点，再看照片</figcaption></figure>
-    <figure><img class="sw" data-src="journey-flight" alt=""><figcaption data-l="en">The flight to the next one</figcaption><figcaption data-l="zh">飞往下一站</figcaption></figure>
-    <figure><img class="sw" data-src="journey-end" alt=""><figcaption data-l="en">The whole route at the end</figcaption><figcaption data-l="zh">结尾：整条路线和统计</figcaption></figure>
+    <figure><img class="sw" data-src="journey-stop" alt=""><figcaption data-l="en">A stop: the place, then its photos</figcaption><figcaption data-l="zh">到达一站：先看地点，再看照片</figcaption><figcaption data-l="tw">到達一站：先看地點，再看照片</figcaption><figcaption data-l="ja">到着：まず場所、それから写真</figcaption></figure>
+    <figure><img class="sw" data-src="journey-flight" alt=""><figcaption data-l="en">The flight to the next one</figcaption><figcaption data-l="zh">飞往下一站</figcaption><figcaption data-l="tw">飛往下一站</figcaption><figcaption data-l="ja">次の場所へ</figcaption></figure>
+    <figure><img class="sw" data-src="journey-end" alt=""><figcaption data-l="en">The whole route at the end</figcaption><figcaption data-l="zh">结尾：整条路线和统计</figcaption><figcaption data-l="tw">結尾：整條路線和統計</figcaption><figcaption data-l="ja">最後に、全体のルート</figcaption></figure>
   </div>
 </div></section>
 
 <section id="start"><div class="wrap">
-  <h2><span data-l="en">Get started</span><span data-l="zh">开始使用</span></h2>
+  <h2><span data-l="en">Get started</span><span data-l="zh">开始使用</span><span data-l="tw">開始使用</span><span data-l="ja">はじめ方</span></h2>
   <p class="sub" data-l="en">Five minutes, no installer.</p>
   <p class="sub" data-l="zh">五分钟，不用安装。</p>
+  <p class="sub" data-l="tw">五分鐘，不用安裝。</p>
+  <p class="sub" data-l="ja">5 分で始められます。インストーラーはありません。</p>
   <ol class="steps">
-    <li><h3 data-l="en">Download and unzip</h3><h3 data-l="zh">下载并解压</h3>
+    <li><h3 data-l="en">Download and unzip</h3><h3 data-l="zh">下载并解压</h3><h3 data-l="tw">下載並解壓</h3><h3 data-l="ja">ダウンロードして展開</h3>
       <p data-l="en">Get <code>kairophoto-win64-….zip</code> from <a href="https://github.com/aisnote/kairophoto-app/releases/latest">Releases</a> and unzip it, for example to <code>C:\KairoPhoto</code>. Open PowerShell there.</p>
       <p data-l="zh">从 <a href="https://github.com/aisnote/kairophoto-app/releases/latest">Releases</a> 下载 <code>kairophoto-win64-….zip</code>，解压到比如 <code>C:\KairoPhoto</code>，在这个目录打开 PowerShell。</p>
+      <p data-l="tw">從 <a href="https://github.com/aisnote/kairophoto-app/releases/latest">Releases</a> 下載 <code>kairophoto-win64-….zip</code>，解壓到比如 <code>C:\KairoPhoto</code>，在這個目錄開啟 PowerShell。</p>
+      <p data-l="ja"><a href="https://github.com/aisnote/kairophoto-app/releases/latest">Releases</a> から <code>kairophoto-win64-….zip</code> をダウンロードし、たとえば <code>C:\KairoPhoto</code> に展開します。そのフォルダーで PowerShell を開きます。</p>
       <pre><code>cd C:\KairoPhoto
 powershell -NoProfile -ExecutionPolicy Bypass -File get-ffmpeg.ps1   # videos: once</code></pre></li>
-    <li><h3 data-l="en">Choose a trash folder</h3><h3 data-l="zh">设置回收站目录</h3>
+    <li><h3 data-l="en">Choose a trash folder</h3><h3 data-l="zh">设置回收站目录</h3><h3 data-l="tw">設定垃圾桶資料夾</h3><h3 data-l="ja">ゴミ箱フォルダーを決める</h3>
       <p data-l="en">Where deleted pictures go (and come back from). On the same drive as the photos, moving is instant.</p>
       <p data-l="zh">删除的照片会移到这里（也能从这里恢复）。和照片在同一个盘上，移动是瞬间完成的。</p>
+      <p data-l="tw">刪除的照片會移到這裡（也能從這裡恢復）。和照片在同一個磁碟上，移動是瞬間完成的。</p>
+      <p data-l="ja">削除した写真の移動先です（ここから元に戻せます）。写真と同じドライブにすると、移動は一瞬で終わります。</p>
       <pre><code>.\kairophoto config trash D:\PhotoTrash</code></pre></li>
-    <li><h3 data-l="en">Scan</h3><h3 data-l="zh">扫描</h3>
+    <li><h3 data-l="en">Scan</h3><h3 data-l="zh">扫描</h3><h3 data-l="tw">掃描</h3><h3 data-l="ja">スキャン</h3>
       <p data-l="en">The first scan looks at every file and then at every picture with the AI (8 to 10 a second on a CPU: leave it running). Later scans only look at what is new. Ctrl+C stops; scanning again goes on.</p>
       <p data-l="zh">第一次会逐个读文件，再用 AI 看每张照片（CPU 上每秒 8–10 张，让它跑着就行）。以后再扫只看新增的。Ctrl+C 可以中断，再扫会接着做。</p>
+      <p data-l="tw">第一次會逐個讀檔案，再用 AI 看每張照片（CPU 上每秒 8–10 張，讓它跑著就行）。以後再掃只看新增的。Ctrl+C 可以中斷，再掃會接著做。</p>
+      <p data-l="ja">最初はすべてのファイルを読み、そのあと AI が 1 枚ずつ見ます（CPU で毎秒 8〜10 枚。動かしたままで大丈夫です）。次からは新しいものだけを見ます。Ctrl+C で止められ、もう一度スキャンすると続きから始まります。</p>
       <pre><code>.\kairophoto scan D:\Photos E:\Phone</code></pre></li>
-    <li><h3 data-l="en">Open it on your phone</h3><h3 data-l="zh">在手机上打开</h3>
+    <li><h3 data-l="en">Open it on your phone</h3><h3 data-l="zh">在手机上打开</h3><h3 data-l="tw">在手機上開啟</h3><h3 data-l="ja">スマホで開く</h3>
       <p data-l="en">It prints addresses with an access token: open the one starting with your network's address (192.168.…) on any phone or computer at home.</p>
       <p data-l="zh">它会打印带访问令牌的地址：在家里任何手机或电脑上，打开以 192.168.… 开头的那个。</p>
+      <p data-l="tw">它會顯示帶存取權杖的網址：在家裡任何手機或電腦上，開啟以 192.168.… 開頭的那個。</p>
+      <p data-l="ja">アクセストークン付きのアドレスが表示されます。家のスマホやパソコンで、192.168.… で始まるものを開いてください。</p>
       <pre><code>.\kairophoto serve</code></pre></li>
   </ol>
-  <h3 id="linux"><span data-l="en">On Linux</span><span data-l="zh">在 Linux 上</span></h3>
-  <p data-l="en">There is no ready-made Linux package of v0.8.0 yet: build <code>kairophoto-linux-x64-….tar.xz</code> from <a href="https://github.com/aisnote/kairophoto">the source</a> with <code>tools/build_linux_release.sh</code> (Ubuntu 22.04+, Debian 12+, x86-64; no root, no installer). With an NVIDIA card, <code>./get-cuda.sh</code> adds the GPU (about 2 GB, no root; NVIDIA driver 580 or newer): the AI then runs about 15 times faster, and falls back to the CPU by itself when the GPU cannot be used.</p>
-  <p data-l="zh">v0.8.0 暂时没有现成的 Linux 安装包：请用 <a href="https://github.com/aisnote/kairophoto">源代码</a> 里的 <code>tools/build_linux_release.sh</code> 生成 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安装）。有 NVIDIA 显卡的话，运行 <code>./get-cuda.sh</code> 加上显卡支持（约 2 GB，不需要 root；NVIDIA 驱动 580 或更新）：AI 快约 15 倍；显卡用不了时自动改用 CPU。</p>
+  <h3 id="linux"><span data-l="en">On Linux</span><span data-l="zh">在 Linux 上</span><span data-l="tw">在 Linux 上</span><span data-l="ja">Linux の場合</span></h3>
+  <p data-l="en">There is no ready-made Linux package of v0.9.0 yet: build <code>kairophoto-linux-x64-….tar.xz</code> from <a href="https://github.com/aisnote/kairophoto">the source</a> with <code>tools/build_linux_release.sh</code> (Ubuntu 22.04+, Debian 12+, x86-64; no root, no installer). With an NVIDIA card, <code>./get-cuda.sh</code> adds the GPU (about 2 GB, no root; NVIDIA driver 580 or newer): the AI then runs about 15 times faster, and falls back to the CPU by itself when the GPU cannot be used.</p>
+  <p data-l="zh">v0.9.0 暂时没有现成的 Linux 安装包：请用 <a href="https://github.com/aisnote/kairophoto">源代码</a> 里的 <code>tools/build_linux_release.sh</code> 生成 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安装）。有 NVIDIA 显卡的话，运行 <code>./get-cuda.sh</code> 加上显卡支持（约 2 GB，不需要 root；NVIDIA 驱动 580 或更新）：AI 快约 15 倍；显卡用不了时自动改用 CPU。</p>
+  <p data-l="tw">v0.9.0 暫時沒有現成的 Linux 安裝包：請用 <a href="https://github.com/aisnote/kairophoto">原始碼</a> 裡的 <code>tools/build_linux_release.sh</code> 生成 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安裝）。有 NVIDIA 顯示卡的話，執行 <code>./get-cuda.sh</code> 加上顯示卡支援（約 2 GB，不需要 root；NVIDIA 驅動 580 或更新）：AI 快約 15 倍；顯示卡用不了時自動改用 CPU。</p>
+  <p data-l="ja">v0.9.0 の Linux 用パッケージはまだありません。<a href="https://github.com/aisnote/kairophoto">ソースコード</a>の <code>tools/build_linux_release.sh</code> で <code>kairophoto-linux-x64-….tar.xz</code> を作ってください（Ubuntu 22.04+、Debian 12+、x86-64。root もインストーラーも不要）。NVIDIA の GPU があれば、<code>./get-cuda.sh</code> で GPU に対応します（約 2 GB、root 不要、NVIDIA ドライバー 580 以降）。AI が約 15 倍速くなり、GPU が使えないときは自動で CPU に切り替わります。</p>
   <pre><code>tar -xJf kairophoto-linux-x64-*.tar.xz &amp;&amp; cd kairophoto-linux-x64-*/
 ./get-ffmpeg.sh    # videos: once
 ./get-cuda.sh      # NVIDIA GPU: optional
@@ -259,43 +322,63 @@ powershell -NoProfile -ExecutionPolicy Bypass -File get-ffmpeg.ps1   # videos: o
 ./kairophoto serve</code></pre>
   <div class="note" data-l="en">The catalogue (database and thumbnails) lives in <code>%LOCALAPPDATA%\KairoPhoto</code>. <code>.\kairophoto doctor</code> checks everything; <code>.\kairophoto --help</code> lists the commands.</div>
   <div class="note" data-l="zh">目录库（数据库和缩略图）在 <code>%LOCALAPPDATA%\KairoPhoto</code>。<code>.\kairophoto doctor</code> 检查一切是否就绪，<code>.\kairophoto --help</code> 列出所有命令。</div>
+  <div class="note" data-l="tw">照片目錄（資料庫和縮圖）在 <code>%LOCALAPPDATA%\KairoPhoto</code>。<code>.\kairophoto doctor</code> 檢查一切是否就緒，<code>.\kairophoto --help</code> 列出所有命令。</div>
+  <div class="note" data-l="ja">カタログ（データベースとサムネイル）は <code>%LOCALAPPDATA%\KairoPhoto</code> にあります。<code>.\kairophoto doctor</code> で準備ができているか確認でき、<code>.\kairophoto --help</code> でコマンドの一覧が出ます。</div>
   <div class="note" data-l="en">On Linux the catalogue lives in <code>~/.local/share/KairoPhoto</code>; the commands are the same (<code>./kairophoto</code>).</div>
   <div class="note" data-l="zh">Linux 上目录库在 <code>~/.local/share/KairoPhoto</code>；命令都一样（<code>./kairophoto</code>）。</div>
+  <div class="note" data-l="tw">Linux 上照片目錄在 <code>~/.local/share/KairoPhoto</code>；命令都一樣（<code>./kairophoto</code>）。</div>
+  <div class="note" data-l="ja">Linux では、カタログは <code>~/.local/share/KairoPhoto</code> にあります。コマンドは同じです（<code>./kairophoto</code>）。</div>
 </div></section>
 
 <section id="claude" class="alt"><div class="wrap">
-  <h2><span data-l="en">Run it from your phone with Claude Code</span><span data-l="zh">用 Claude Code 在手机上遥控</span></h2>
+  <h2><span data-l="en">Run it from your phone with Claude Code</span><span data-l="zh">用 Claude Code 在手机上遥控</span><span data-l="tw">用 Claude Code 在手機上遙控</span><span data-l="ja">Claude Code を使って、スマホから操作する</span></h2>
   <p class="sub" data-l="en">Claude Code runs on your Windows PC, next to your photos. With Remote Control you talk to it from the Claude app on your phone, from anywhere: it runs KairoPhoto, reads the results and tells you what it found. Your files stay on your PC.</p>
   <p class="sub" data-l="zh">Claude Code 跑在你的 Windows 电脑上，就在照片旁边。开了 Remote Control（远程控制），你在手机的 Claude App 里跟它说话就行，人在哪里都可以：它去运行 KairoPhoto、读结果、告诉你发现了什么。文件一直留在你的电脑上。</p>
+  <p class="sub" data-l="tw">Claude Code 跑在你的 Windows 電腦上，就在照片旁邊。開了 Remote Control（遠端控制），你在手機的 Claude App 裡跟它說話就行，人在哪裡都可以：它去執行 KairoPhoto、讀結果、告訴你發現了什麼。檔案一直留在你的電腦上。</p>
+  <p class="sub" data-l="ja">Claude Code は、写真のある Windows パソコンで動きます。Remote Control を使うと、どこにいてもスマホの Claude アプリから話しかけられます。Claude Code が KairoPhoto を動かし、結果を読んで、わかったことを教えてくれます。ファイルはパソコンに置いたままです。</p>
   <div class="cols">
     <div>
       <ol class="steps">
-        <li><h3 data-l="en">Install Claude Code on the PC</h3><h3 data-l="zh">在电脑上安装 Claude Code</h3>
+        <li><h3 data-l="en">Install Claude Code on the PC</h3><h3 data-l="zh">在电脑上安装 Claude Code</h3><h3 data-l="tw">在電腦上安裝 Claude Code</h3><h3 data-l="ja">パソコンに Claude Code をインストール</h3>
           <p data-l="en">In PowerShell (no administrator needed). It needs a Claude Pro, Max, Team or Enterprise plan.</p>
           <p data-l="zh">在 PowerShell 里运行（不需要管理员）。需要 Claude Pro、Max、Team 或 Enterprise 方案。</p>
+          <p data-l="tw">在 PowerShell 裡執行（不需要管理員）。需要 Claude Pro、Max、Team 或 Enterprise 方案。</p>
+          <p data-l="ja">PowerShell で実行します（管理者権限は不要）。Claude の Pro、Max、Team、Enterprise のいずれかのプランが必要です。</p>
           <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
           <p data-l="en">Or <code>winget install Anthropic.ClaudeCode</code>. Open a new terminal and check with <code>claude --version</code>.</p>
-          <p data-l="zh">也可以 <code>winget install Anthropic.ClaudeCode</code>。打开新的终端，用 <code>claude --version</code> 确认装好了。</p></li>
-        <li><h3 data-l="en">Start it in the KairoPhoto folder and sign in</h3><h3 data-l="zh">在 KairoPhoto 目录里启动并登录</h3>
+          <p data-l="zh">也可以 <code>winget install Anthropic.ClaudeCode</code>。打开新的终端，用 <code>claude --version</code> 确认装好了。</p>
+          <p data-l="tw">也可以 <code>winget install Anthropic.ClaudeCode</code>。開啟新的終端，用 <code>claude --version</code> 確認裝好了。</p>
+          <p data-l="ja"><code>winget install Anthropic.ClaudeCode</code> でもインストールできます。新しいターミナルを開き、<code>claude --version</code> で確認してください。</p></li>
+        <li><h3 data-l="en">Start it in the KairoPhoto folder and sign in</h3><h3 data-l="zh">在 KairoPhoto 目录里启动并登录</h3><h3 data-l="tw">在 KairoPhoto 目錄裡啟動並登入</h3><h3 data-l="ja">KairoPhoto のフォルダーで起動してサインイン</h3>
           <p data-l="en">The first time it asks you to sign in with your Claude account (or type <code>/login</code>) and to trust the folder. It reads <code>CLAUDE.md</code> from the folder, so it already knows how to use KairoPhoto.</p>
           <p data-l="zh">第一次会让你用 Claude 账号登录（或输入 <code>/login</code>），并确认信任这个目录。它会读目录里的 <code>CLAUDE.md</code>，所以一开始就知道怎么用 KairoPhoto。</p>
+          <p data-l="tw">第一次會讓你用 Claude 帳號登入（或輸入 <code>/login</code>），並確認信任這個目錄。它會讀目錄裡的 <code>CLAUDE.md</code>，所以一開始就知道怎麼用 KairoPhoto。</p>
+          <p data-l="ja">最初に、Claude アカウントでのサインイン（または <code>/login</code> と入力）と、フォルダーを信頼するかの確認があります。フォルダーの <code>CLAUDE.md</code> を読むので、はじめから KairoPhoto の使い方を知っています。</p>
           <pre><code>cd C:\KairoPhoto
 claude</code></pre></li>
-        <li><h3 data-l="en">Turn on Remote Control</h3><h3 data-l="zh">打开远程控制</h3>
+        <li><h3 data-l="en">Turn on Remote Control</h3><h3 data-l="zh">打开远程控制</h3><h3 data-l="tw">開啟遠端控制</h3><h3 data-l="ja">Remote Control をオンにする</h3>
           <p data-l="en">Type <code>/remote-control</code> in the session (or start a server that waits for your phone with <code>claude remote-control --name "KairoPhoto"</code>; press the space bar for a QR code).</p>
           <p data-l="zh">在会话里输入 <code>/remote-control</code>（或者用 <code>claude remote-control --name "KairoPhoto"</code> 启动一个等手机来连的服务，按空格键显示二维码）。</p>
+          <p data-l="tw">在工作階段裡輸入 <code>/remote-control</code>（或者用 <code>claude remote-control --name "KairoPhoto"</code> 啟動一個等手機來連的服務，按空格鍵顯示QR Code）。</p>
+          <p data-l="ja">セッションで <code>/remote-control</code> と入力します（または <code>claude remote-control --name "KairoPhoto"</code> で、スマホからの接続を待つサーバーを起動します。スペースキーで QR コードが出ます）。</p>
           <pre><code>/remote-control KairoPhoto</code></pre>
           <p data-l="en">To have every session reachable from the phone, turn on <b>Enable Remote Control for all sessions</b> in <code>/config</code>.</p>
-          <p data-l="zh">想让每次启动都能从手机连上：在 <code>/config</code> 里打开 <b>Enable Remote Control for all sessions</b>。</p></li>
-        <li><h3 data-l="en">Open it on your phone</h3><h3 data-l="zh">在手机上打开</h3>
+          <p data-l="zh">想让每次启动都能从手机连上：在 <code>/config</code> 里打开 <b>Enable Remote Control for all sessions</b>。</p>
+          <p data-l="tw">想讓每次啟動都能從手機連上：在 <code>/config</code> 裡開啟 <b>Enable Remote Control for all sessions</b>。</p>
+          <p data-l="ja">いつでもスマホからつなげるようにするには、<code>/config</code> で <b>Enable Remote Control for all sessions</b> をオンにします。</p></li>
+        <li><h3 data-l="en">Open it on your phone</h3><h3 data-l="zh">在手机上打开</h3><h3 data-l="tw">在手機上開啟</h3><h3 data-l="ja">スマホで開く</h3>
           <p data-l="en">Scan the QR code, or open the Claude app (iOS, Android) and find the session under Code, or go to claude.ai/code in a browser.</p>
-          <p data-l="zh">扫二维码；或打开 Claude App（iOS、Android），在 Code 里找到这个会话；也可以在浏览器打开 claude.ai/code。</p></li>
+          <p data-l="zh">扫二维码；或打开 Claude App（iOS、Android），在 Code 里找到这个会话；也可以在浏览器打开 claude.ai/code。</p>
+          <p data-l="tw">掃描 QR Code；或開啟 Claude App（iOS、Android），在 Code 裡找到這個工作階段；也可以在瀏覽器開啟 claude.ai/code。</p>
+          <p data-l="ja">QR コードを読み取るか、Claude アプリ（iOS、Android）の Code からこのセッションを開きます。ブラウザーで claude.ai/code を開いてもかまいません。</p></li>
       </ol>
       <div class="note warn" data-l="en">The PC has to stay on and <code>claude</code> keep running: set your PC not to sleep while plugged in (Settings › System › Power). If the connection drops, it comes back by itself when the PC is online again.</div>
       <div class="note warn" data-l="zh">电脑要开着，<code>claude</code> 要一直运行：把电脑设成插电时不睡眠（设置 › 系统 › 电源）。断线后，电脑重新联网会自动连回来。</div>
+      <div class="note warn" data-l="tw">電腦要開著，<code>claude</code> 要一直執行：把電腦設成插電時不睡眠（設定 › 系統 › 電源）。斷線後，電腦重新聯網會自動連回來。</div>
+      <div class="note warn" data-l="ja">パソコンの電源を入れたまま、<code>claude</code> を動かし続けてください。電源接続中はスリープしない設定にします（設定 › システム › 電源）。接続が切れても、パソコンがオンラインに戻れば自動でつながります。</div>
     </div>
     <div>
-      <h3 data-l="en">Then just ask</h3><h3 data-l="zh">然后直接说</h3>
+      <h3 data-l="en">Then just ask</h3><h3 data-l="zh">然后直接说</h3><h3 data-l="tw">然後直接說</h3><h3 data-l="ja">あとは頼むだけ</h3>
       <div class="chat" data-l="en">
         <div class="me">Scan my external disk L: and tell me how much space the duplicates take.</div>
         <div class="ai">Scanned 48,213 files (512 GB) on L:. 3,120 groups of exact copies and 2,884 of similar pictures; deleting the suggested ones frees <b>38.4 GB</b>. The AI is still looking at the pictures (about 90 minutes); I'll keep it running.</div>
@@ -312,7 +395,23 @@ claude</code></pre></li>
         <div class="me">把网页地址给我，我在手机上看看。</div>
         <div class="ai">已经开好了：<code>http://192.168.1.20:8642/?t=…</code>（连家里的 Wi-Fi 打开）。</div>
       </div>
-      <h3 style="margin-top:18px" data-l="en">More to try</h3><h3 style="margin-top:18px" data-l="zh">还可以这样说</h3>
+      <div class="chat" data-l="tw">
+        <div class="me">掃描外接硬碟 L 盤，告訴我重複照片佔了多少空間。</div>
+        <div class="ai">L 盤一共 48,213 個檔案（512 GB）。完全相同的有 3,120 組，相似的 2,884 組；刪掉建議刪除的能騰出 <b>38.4 GB</b>。AI 還在看照片（大約 90 分鐘），我讓它在背景繼續跑。</div>
+        <div class="me">先給我看看你打算刪哪些，先別刪。</div>
+        <div class="ai">這是預演結果：完全相同的副本 3,410 個（24.1 GB）、近似重複 5,206 個……副本大多在 <code>L:\舊手機備份</code>……要把完全相同的副本移到 <code>L:\PhotoTrash</code> 嗎？隨時可以恢復。</div>
+        <div class="me">把網頁網址給我，我在手機上看看。</div>
+        <div class="ai">已經開好了：<code>http://192.168.1.20:8642/?t=…</code>（連家裡的 Wi-Fi 開啟）。</div>
+      </div>
+      <div class="chat" data-l="ja">
+        <div class="me">外付けディスクの L: をスキャンして、重複した写真がどれくらい場所を取っているか教えて。</div>
+        <div class="ai">L: には 48,213 個のファイルがあります（512 GB）。完全に同じものが 3,120 組、似たものが 2,884 組あり、削除候補を消すと <b>38.4 GB</b> 空きます。AI はまだ写真を見ています（あと約 90 分）。このまま続けます。</div>
+        <div class="me">まず何を消すつもりか見せて。まだ消さないで。</div>
+        <div class="ai">試しに実行した結果です。完全なコピーが 3,410 件（24.1 GB）、よく似たものが 5,206 件……コピーの多くは <code>L:\Old phone backup</code> にあります……完全なコピーを <code>L:\PhotoTrash</code> へ移しますか？いつでも元に戻せます。</div>
+        <div class="me">ウェブページのアドレスを教えて。スマホで見たい。</div>
+        <div class="ai">開きました：<code>http://192.168.1.20:8642/?t=…</code>（家の Wi-Fi につないで開いてください）。</div>
+      </div>
+      <h3 style="margin-top:18px" data-l="en">More to try</h3><h3 style="margin-top:18px" data-l="zh">还可以这样说</h3><h3 style="margin-top:18px" data-l="tw">還可以這樣說</h3><h3 style="margin-top:18px" data-l="ja">こんなふうにも頼めます</h3>
       <ul data-l="en">
         <li>“Find the photos of a receipt from last March.”</li>
         <li>“Who are the people it found? Name person 12 Mom.”</li>
@@ -327,60 +426,92 @@ claude</code></pre></li>
         <li>“把一年前的截图都移到回收站，先给我看看。”</li>
         <li>“今晚再扫一遍 D:\Photos，告诉我有什么新的。”</li>
       </ul>
+      <ul data-l="tw">
+        <li>「找去年三月的收據照片。」</li>
+        <li>「找到了哪些人？把 12 號命名為媽媽。」</li>
+        <li>「2023 年我們去了哪些地方旅行？」</li>
+        <li>「把一年前的螢幕截圖都移到垃圾桶，先給我看看。」</li>
+        <li>「今晚再掃一遍 D:\Photos，告訴我有什麼新的。」</li>
+      </ul>
+      <ul data-l="ja">
+        <li>「去年 3 月のレシートの写真を探して。」</li>
+        <li>「どんな人が見つかった？12 番を『お母さん』にして。」</li>
+        <li>「2023 年はどこへ旅行した？」</li>
+        <li>「1 年より前のスクリーンショットを、見せてからゴミ箱へ移して。」</li>
+        <li>「今夜もう一度 D:\Photos をスキャンして、新しいものを教えて。」</li>
+      </ul>
       <div class="note" data-l="en">Claude Code asks before it runs a command (unless you allow it), and KairoPhoto itself never deletes: “trash” moves files to your trash folder, and CLAUDE.md tells Claude to show you a dry run and wait for your yes.</div>
       <div class="note" data-l="zh">Claude Code 运行命令前会征求你的同意（除非你允许它直接运行），而 KairoPhoto 本身从不删除文件：“删除”只是移到你的回收站目录；CLAUDE.md 也要求 Claude 先给你看预演、等你点头。</div>
+      <div class="note" data-l="tw">Claude Code 執行命令前會徵求你的同意（除非你允許它直接執行），而 KairoPhoto 本身從不刪除檔案：「刪除」只是移到你的垃圾桶資料夾；CLAUDE.md 也要求 Claude 先給你看預演、等你點頭。</div>
+      <div class="note" data-l="ja">Claude Code は、コマンドを実行する前に確認します（許可した場合を除く）。KairoPhoto 自体はファイルを消しません。「削除」はゴミ箱フォルダーへの移動です。CLAUDE.md でも、まず試した結果を見せて、あなたの返事を待つよう Claude に指示しています。</div>
     </div>
   </div>
 </div></section>
 
 <section id="commands"><div class="wrap">
-  <h2><span data-l="en">Commands</span><span data-l="zh">命令</span></h2>
+  <h2><span data-l="en">Commands</span><span data-l="zh">命令</span><span data-l="tw">命令</span><span data-l="ja">コマンド</span></h2>
   <p class="sub" data-l="en">Every command takes <code>--json</code> (one JSON document, for scripts and agents) and <code>--data &lt;folder&gt;</code> (another catalogue).</p>
   <p class="sub" data-l="zh">每个命令都支持 <code>--json</code>（输出一个 JSON 文档，给脚本和 AI 代理用）和 <code>--data &lt;目录&gt;</code>（使用另一个目录库）。</p>
+  <p class="sub" data-l="tw">每個命令都支援 <code>--json</code>（輸出一個 JSON 文件，給指令碼和 AI 代理用）和 <code>--data &lt;目錄&gt;</code>（使用另一個照片目錄）。</p>
+  <p class="sub" data-l="ja">どのコマンドにも <code>--json</code>（スクリプトやエージェント用に、JSON をひとつ出力）と <code>--data &lt;フォルダー&gt;</code>（別のカタログを使う）が付けられます。</p>
   <table>
-    <tr><th data-l="en">Command</th><th data-l="zh">命令</th><th data-l="en">What it does</th><th data-l="zh">作用</th></tr>
-    <tr><td><code>scan &lt;folder&gt;…</code></td><td data-l="en">scan folders (new and changed files only), then the AI</td><td data-l="zh">扫描文件夹（只处理新增和改动的），然后 AI 分析</td></tr>
-    <tr><td><code>status</code></td><td data-l="en">what the catalogue holds</td><td data-l="zh">目录库概况</td></tr>
-    <tr><td><code>dupes</code></td><td data-l="en">duplicate groups and the one to keep</td><td data-l="zh">重复组，每组推荐保留哪张</td></tr>
-    <tr><td><code>query --suggest</code></td><td data-l="en">what is suggested for deletion, and why</td><td data-l="zh">建议删除的文件和理由</td></tr>
-    <tr><td><code>search "…"</code></td><td data-l="en">pictures by what they show</td><td data-l="zh">按画面内容搜索</td></tr>
-    <tr><td><code>people</code> · <code>events</code> · <code>places</code></td><td data-l="en">persons, events, places</td><td data-l="zh">人物、事件、地点</td></tr>
-    <tr><td><code>trash &lt;id&gt;… --dry-run</code></td><td data-l="en">move to the trash folder (preview first)</td><td data-l="zh">移到回收站目录（先预演）</td></tr>
-    <tr><td><code>restore &lt;id&gt;…</code></td><td data-l="en">bring files back</td><td data-l="zh">从回收站恢复</td></tr>
-    <tr><td><code>serve</code></td><td data-l="en">the web page on your network</td><td data-l="zh">内网网页</td></tr>
-    <tr><td><code>doctor</code></td><td data-l="en">check the setup</td><td data-l="zh">检查环境</td></tr>
-    <tr><td><code>journey --video f.mp4</code></td><td data-l="en">the journey film: your trips as an animated map (needs KairoFrame)</td><td data-l="zh">旅程视频：把旅行做成地图动画（需要 KairoFrame）</td></tr>
-    <tr><td><code>card 12345</code></td><td data-l="en">one photo as a small poster, in one of 30 templates (needs KairoFrame)</td><td data-l="zh">小海报：把一张照片放进 30 个模板之一（需要 KairoFrame）</td></tr>
-    <tr><td><code>poster 12345</code></td><td data-l="en">one photo as a Happy New Year poster (needs KairoFrame)</td><td data-l="zh">新年海报：把一张照片做成 Happy New Year 海报（需要 KairoFrame）</td></tr>
-    <tr><td><code>errors</code></td><td data-l="en">what went wrong (unreadable files, files gone, the AI), by cause, with what to do</td><td data-l="zh">哪里出了错（读不了的文件、不见了的文件、AI），按原因归类，附处理办法</td></tr>
+    <tr><th data-l="en">Command</th><th data-l="zh">命令</th><th data-l="tw">命令</th><th data-l="ja">コマンド</th><th data-l="en">What it does</th><th data-l="zh">作用</th><th data-l="tw">作用</th><th data-l="ja">内容</th></tr>
+    <tr><td><code>scan &lt;folder&gt;…</code></td><td data-l="en">scan folders (new and changed files only), then the AI</td><td data-l="zh">扫描文件夹（只处理新增和改动的），然后 AI 分析</td><td data-l="tw">掃描資料夾（只處理新增和改動的），然後 AI 分析</td><td data-l="ja">フォルダーをスキャンし（新しいものと変わったものだけ）、そのあと AI で分析</td></tr>
+    <tr><td><code>status</code></td><td data-l="en">what the catalogue holds</td><td data-l="zh">目录库概况</td><td data-l="tw">照片目錄概況</td><td data-l="ja">カタログの概要</td></tr>
+    <tr><td><code>dupes</code></td><td data-l="en">duplicate groups and the one to keep</td><td data-l="zh">重复组，每组推荐保留哪张</td><td data-l="tw">重複組，每組推薦保留哪張</td><td data-l="ja">重複のグループと、残すことをすすめる 1 枚</td></tr>
+    <tr><td><code>query --suggest</code></td><td data-l="en">what is suggested for deletion, and why</td><td data-l="zh">建议删除的文件和理由</td><td data-l="tw">建議刪除的檔案和理由</td><td data-l="ja">削除候補とその理由</td></tr>
+    <tr><td><code>search "…"</code></td><td data-l="en">pictures by what they show</td><td data-l="zh">按画面内容搜索</td><td data-l="tw">按畫面內容搜尋</td><td data-l="ja">写っているもので検索</td></tr>
+    <tr><td><code>people</code> · <code>events</code> · <code>places</code></td><td data-l="en">persons, events, places</td><td data-l="zh">人物、事件、地点</td><td data-l="tw">人物、事件、地點</td><td data-l="ja">人物、イベント、場所</td></tr>
+    <tr><td><code>trash &lt;id&gt;… --dry-run</code></td><td data-l="en">move to the trash folder (preview first)</td><td data-l="zh">移到回收站目录（先预演）</td><td data-l="tw">移到垃圾桶資料夾（先預演）</td><td data-l="ja">ゴミ箱フォルダーへ移動（まず試す）</td></tr>
+    <tr><td><code>restore &lt;id&gt;…</code></td><td data-l="en">bring files back</td><td data-l="zh">从回收站恢复</td><td data-l="tw">從垃圾桶恢復</td><td data-l="ja">ゴミ箱から元に戻す</td></tr>
+    <tr><td><code>serve</code></td><td data-l="en">the web page on your network</td><td data-l="zh">内网网页</td><td data-l="tw">區域網路網頁</td><td data-l="ja">家のネットワークで見るウェブページ</td></tr>
+    <tr><td><code>doctor</code></td><td data-l="en">check the setup</td><td data-l="zh">检查环境</td><td data-l="tw">檢查環境</td><td data-l="ja">環境の確認</td></tr>
+    <tr><td><code>journey --video f.mp4</code></td><td data-l="en">the journey film: your trips as an animated map (needs KairoFrame)</td><td data-l="zh">旅程视频：把旅行做成地图动画（需要 KairoFrame）</td><td data-l="tw">旅程影片：把旅行做成地圖動畫（需要 KairoFrame）</td><td data-l="ja">旅の動画：旅を地図のアニメーションに（KairoFrame が必要）</td></tr>
+    <tr><td><code>card 12345</code></td><td data-l="en">one photo as a small poster, in one of 30 templates (needs KairoFrame)</td><td data-l="zh">小海报：把一张照片放进 30 个模板之一（需要 KairoFrame）</td><td data-l="tw">小海報：把一張照片放進 30 個範本之一（需要 KairoFrame）</td><td data-l="ja">ポスター：1 枚の写真を 30 種類のデザインのどれかに（KairoFrame が必要）</td></tr>
+    <tr><td><code>poster 12345</code></td><td data-l="en">one photo as a Happy New Year poster (needs KairoFrame)</td><td data-l="zh">新年海报：把一张照片做成 Happy New Year 海报（需要 KairoFrame）</td><td data-l="tw">新年海報：把一張照片做成 Happy New Year 海報（需要 KairoFrame）</td><td data-l="ja">年賀ポスター：1 枚の写真を Happy New Year のポスターに（KairoFrame が必要）</td></tr>
+    <tr><td><code>errors</code></td><td data-l="en">what went wrong (unreadable files, files gone, the AI), by cause, with what to do</td><td data-l="zh">哪里出了错（读不了的文件、不见了的文件、AI），按原因归类，附处理办法</td><td data-l="tw">哪裡出了錯（讀不了的檔案、不見了的檔案、AI），按原因歸類，附處理辦法</td><td data-l="ja">うまくいかなかったこと（読めないファイル、なくなったファイル、AI）を原因ごとに、対処法と一緒に表示</td></tr>
   </table>
 </div></section>
 
 <section id="faq" class="alt"><div class="wrap">
   <h2>FAQ</h2>
-  <details><summary><span data-l="en">Does anything get uploaded?</span><span data-l="zh">会上传照片吗？</span></summary>
+  <details><summary><span data-l="en">Does anything get uploaded?</span><span data-l="zh">会上传照片吗？</span><span data-l="tw">會上傳照片嗎？</span><span data-l="ja">写真はアップロードされますか？</span></summary>
     <p data-l="en">No. KairoPhoto runs on your PC, AI included (OpenVINO on the CPU, or an Intel GPU; on Linux also an NVIDIA GPU). The web page is served from your PC to your own network. If you use Claude Code, what Claude reads (command output, file names) goes to Claude, as with any Claude Code session.</p>
-    <p data-l="zh">不会。KairoPhoto 在你的电脑上运行，AI 也是（OpenVINO，用 CPU 或 Intel 显卡；Linux 上还可以用 NVIDIA 显卡）。网页由你的电脑提供给家里的网络。如果用 Claude Code，Claude 读到的内容（命令输出、文件名）会发给 Claude，和平时用 Claude Code 一样。</p></details>
-  <details><summary><span data-l="en">Which formats?</span><span data-l="zh">支持哪些格式？</span></summary>
+    <p data-l="zh">不会。KairoPhoto 在你的电脑上运行，AI 也是（OpenVINO，用 CPU 或 Intel 显卡；Linux 上还可以用 NVIDIA 显卡）。网页由你的电脑提供给家里的网络。如果用 Claude Code，Claude 读到的内容（命令输出、文件名）会发给 Claude，和平时用 Claude Code 一样。</p>
+    <p data-l="tw">不會。KairoPhoto 在你的電腦上執行，AI 也是（OpenVINO，用 CPU 或 Intel 顯示卡；Linux 上還可以用 NVIDIA 顯示卡）。網頁由你的電腦提供給家裡的網路。如果用 Claude Code，Claude 讀到的內容（命令輸出、檔名）會發給 Claude，和平時用 Claude Code 一樣。</p>
+    <p data-l="ja">いいえ。KairoPhoto は AI も含めて、あなたのパソコンで動きます（OpenVINO。CPU か Intel の GPU、Linux では NVIDIA の GPU も）。ウェブページは、パソコンから家のネットワークに向けて表示されます。Claude Code を使う場合、Claude が読んだもの（コマンドの出力やファイル名）は、ふだんの Claude Code と同じように Claude に送られます。</p></details>
+  <details><summary><span data-l="en">Which formats?</span><span data-l="zh">支持哪些格式？</span><span data-l="tw">支援哪些格式？</span><span data-l="ja">対応している形式は？</span></summary>
     <p data-l="en">JPEG, HEIC/HEIF (iPhone), PNG, WebP; with ffmpeg (get-ffmpeg.ps1, on Linux get-ffmpeg.sh) also videos (MOV, MP4, …), GIF, BMP, TIFF.</p>
-    <p data-l="zh">JPEG、HEIC/HEIF（iPhone）、PNG、WebP；装了 ffmpeg（运行 get-ffmpeg.ps1，Linux 上是 get-ffmpeg.sh）还支持视频（MOV、MP4 等）和 GIF、BMP、TIFF。</p></details>
-  <details><summary><span data-l="en">How fast is it?</span><span data-l="zh">有多快？</span></summary>
+    <p data-l="zh">JPEG、HEIC/HEIF（iPhone）、PNG、WebP；装了 ffmpeg（运行 get-ffmpeg.ps1，Linux 上是 get-ffmpeg.sh）还支持视频（MOV、MP4 等）和 GIF、BMP、TIFF。</p>
+    <p data-l="tw">JPEG、HEIC/HEIF（iPhone）、PNG、WebP；裝了 ffmpeg（執行 get-ffmpeg.ps1，Linux 上是 get-ffmpeg.sh）還支援影片（MOV、MP4 等）和 GIF、BMP、TIFF。</p>
+    <p data-l="ja">JPEG、HEIC/HEIF（iPhone）、PNG、WebP。ffmpeg を入れると（get-ffmpeg.ps1、Linux では get-ffmpeg.sh）、動画（MOV、MP4 など）と GIF、BMP、TIFF にも対応します。</p></details>
+  <details><summary><span data-l="en">How fast is it?</span><span data-l="zh">有多快？</span><span data-l="tw">有多快？</span><span data-l="ja">速さはどれくらい？</span></summary>
     <p data-l="en">Scanning: over 100 photos a second (the disk is usually the limit). The AI: 8 to 10 pictures a second on a 6-core CPU, once per picture. 60,000 photos: about 2 hours for the AI, after which everything is instant. With an NVIDIA GPU on Linux: about 1,300 pictures a second (measured on an RTX 5090), so 60,000 in under a minute.</p>
-    <p data-l="zh">扫描：每秒 100 多张（通常卡在硬盘速度）。AI：6 核 CPU 每秒 8–10 张，每张只做一次。6 万张大约 2 小时，之后一切都是即时的。Linux 上用 NVIDIA 显卡：每秒约 1,300 张（RTX 5090 实测），6 万张不到一分钟。</p></details>
-  <details><summary><span data-l="en">I use Lomorage.</span><span data-l="zh">我用 Lomorage。</span></summary>
+    <p data-l="zh">扫描：每秒 100 多张（通常卡在硬盘速度）。AI：6 核 CPU 每秒 8–10 张，每张只做一次。6 万张大约 2 小时，之后一切都是即时的。Linux 上用 NVIDIA 显卡：每秒约 1,300 张（RTX 5090 实测），6 万张不到一分钟。</p>
+    <p data-l="tw">掃描：每秒 100 多張（通常卡在硬碟速度）。AI：6 核 CPU 每秒 8–10 張，每張只做一次。6 萬張大約 2 小時，之後一切都是即時的。Linux 上用 NVIDIA 顯示卡：每秒約 1,300 張（RTX 5090 實測），6 萬張不到一分鐘。</p>
+    <p data-l="ja">スキャン：毎秒 100 枚以上（たいていはディスクの速さで決まります）。AI：6 コアの CPU で毎秒 8〜10 枚、1 枚につき 1 回だけ。6 万枚なら AI に約 2 時間かかり、そのあとはすべてすぐに表示されます。Linux で NVIDIA の GPU を使うと毎秒約 1,300 枚（RTX 5090 で測定）、6 万枚が 1 分かかりません。</p></details>
+  <details><summary><span data-l="en">I use Lomorage.</span><span data-l="zh">我用 Lomorage。</span><span data-l="tw">我用 Lomorage。</span><span data-l="ja">Lomorage を使っています。</span></summary>
     <p data-l="en">Point KairoPhoto at the drive: it recognises Lomorage libraries and skips their preview thumbnails. Deleting from KairoPhoto does not tell Lomorage, though: if you keep using Lomorage, delete there.</p>
-    <p data-l="zh">直接扫整个盘：它认得 Lomorage 照片库，会跳过它的缩略图目录。不过在 KairoPhoto 里删除，Lomorage 并不知道；如果还在用 Lomorage，建议在 Lomorage 里删。</p></details>
-  <details><summary><span data-l="en">Which AI agents can use it?</span><span data-l="zh">哪些 AI 助手能用它？</span></summary>
+    <p data-l="zh">直接扫整个盘：它认得 Lomorage 照片库，会跳过它的缩略图目录。不过在 KairoPhoto 里删除，Lomorage 并不知道；如果还在用 Lomorage，建议在 Lomorage 里删。</p>
+    <p data-l="tw">直接掃整個磁碟：它認得 Lomorage 照片庫，會跳過它的縮圖目錄。不過在 KairoPhoto 裡刪除，Lomorage 並不知道；如果還在用 Lomorage，建議在 Lomorage 裡刪。</p>
+    <p data-l="ja">ドライブをそのまま指定してください。Lomorage のライブラリを見分けて、プレビュー用の小さな画像は飛ばします。ただし、KairoPhoto で削除しても Lomorage には伝わりません。Lomorage を使い続けるなら、削除は Lomorage で行ってください。</p></details>
+  <details><summary><span data-l="en">Which AI agents can use it?</span><span data-l="zh">哪些 AI 助手能用它？</span><span data-l="tw">哪些 AI 助手能用它？</span><span data-l="ja">どの AI エージェントで使えますか？</span></summary>
     <p data-l="en">Any coding agent that runs commands in a folder. The download has an <code>AGENTS.md</code> with the rules (dry run before moving anything, wait for your go-ahead) and every command: <a href="https://github.com/openai/codex">Codex</a> reads it directly, Claude Code through the included <code>CLAUDE.md</code>. Both were tried on a test library: asked in Chinese for “sunsets by the sea”, each ran the search and answered. Open a terminal in the KairoPhoto folder and run <code>codex</code> or <code>claude</code>. Codex runs commands in a sandbox by default, and KairoPhoto writes outside the folder (its catalogue, the trash folder): give it that access, or keep the catalogue inside the folder with <code>--data</code>.</p>
-    <p data-l="zh">能在文件夹里运行命令的 AI 编程助手都可以。下载包里有一份 <code>AGENTS.md</code>，写着规则（移动文件前先演练、等你同意）和所有命令：<a href="https://github.com/openai/codex">Codex</a> 直接读它，Claude Code 通过包里的 <code>CLAUDE.md</code> 读到它。两个都在测试照片库上实测过：用中文让它们找“海边日落的照片”，都自己运行了搜索并给出结果。在 KairoPhoto 目录打开终端，运行 <code>codex</code> 或 <code>claude</code> 就行。Codex 默认在沙盒里运行命令，而 KairoPhoto 会写到这个文件夹之外（目录库、回收站目录）：给它这个权限，或者用 <code>--data</code> 把目录库放在这个文件夹里。</p></details>
-  <details><summary><span data-l="en">Can I use it without Claude Code?</span><span data-l="zh">不用 Claude Code 也能用吗？</span></summary>
+    <p data-l="zh">能在文件夹里运行命令的 AI 编程助手都可以。下载包里有一份 <code>AGENTS.md</code>，写着规则（移动文件前先演练、等你同意）和所有命令：<a href="https://github.com/openai/codex">Codex</a> 直接读它，Claude Code 通过包里的 <code>CLAUDE.md</code> 读到它。两个都在测试照片库上实测过：用中文让它们找“海边日落的照片”，都自己运行了搜索并给出结果。在 KairoPhoto 目录打开终端，运行 <code>codex</code> 或 <code>claude</code> 就行。Codex 默认在沙盒里运行命令，而 KairoPhoto 会写到这个文件夹之外（目录库、回收站目录）：给它这个权限，或者用 <code>--data</code> 把目录库放在这个文件夹里。</p>
+    <p data-l="tw">能在資料夾裡執行命令的 AI 程式助手都可以。下載檔裡有一份 <code>AGENTS.md</code>，寫著規則（移動檔案前先演練、等你同意）和所有命令：<a href="https://github.com/openai/codex">Codex</a> 直接讀它，Claude Code 透過隨附的 <code>CLAUDE.md</code> 讀到它。兩個都在測試照片庫上實測過：用中文讓它們找「海邊日落的照片」，都自己執行了搜尋並給出結果。在 KairoPhoto 目錄開啟終端，執行 <code>codex</code> 或 <code>claude</code> 就行。Codex 預設在沙盒裡執行命令，而 KairoPhoto 會寫到這個資料夾之外（照片目錄、垃圾桶資料夾）：給它這個許可權，或者用 <code>--data</code> 把照片目錄放在這個資料夾裡。</p>
+    <p data-l="ja">フォルダーでコマンドを実行できるコーディングエージェントなら使えます。ダウンロードに入っている <code>AGENTS.md</code> に、決まり（移動の前に試す、あなたの返事を待つ）とすべてのコマンドが書いてあります。<a href="https://github.com/openai/codex">Codex</a> はこれを直接読み、Claude Code は同梱の <code>CLAUDE.md</code> を通して読みます。どちらもテスト用のライブラリで試しました。中国語で「海辺の夕日の写真」を頼むと、どちらも自分で検索を実行して答えました。KairoPhoto のフォルダーでターミナルを開き、<code>codex</code> か <code>claude</code> を実行してください。Codex は標準でサンドボックスの中でコマンドを実行しますが、KairoPhoto はフォルダーの外（カタログとゴミ箱フォルダー）にも書き込みます。そのアクセスを許可するか、<code>--data</code> でカタログをフォルダーの中に置いてください。</p></details>
+  <details><summary><span data-l="en">Can I use it without Claude Code?</span><span data-l="zh">不用 Claude Code 也能用吗？</span><span data-l="tw">不用 Claude Code 也能用嗎？</span><span data-l="ja">Claude Code がなくても使えますか？</span></summary>
     <p data-l="en">Yes: the commands and the web page are all there is. Claude Code (or Codex) is a convenient way to drive it by just asking; Claude Code's Remote Control also lets you do that from your phone.</p>
-    <p data-l="zh">可以：命令和网页就是全部功能。Claude Code（或 Codex）只是让你说一句话就能使唤它；Claude Code 的远程控制还能让你在手机上用。</p></details>
+    <p data-l="zh">可以：命令和网页就是全部功能。Claude Code（或 Codex）只是让你说一句话就能使唤它；Claude Code 的远程控制还能让你在手机上用。</p>
+    <p data-l="tw">可以：命令和網頁就是全部功能。Claude Code（或 Codex）只是讓你說一句話就能使喚它；Claude Code 的遠端控制還能讓你在手機上用。</p>
+    <p data-l="ja">はい。コマンドとウェブページですべての機能が使えます。Claude Code（や Codex）は、ひとこと頼むだけで動かせる便利な方法です。Claude Code の Remote Control を使えば、スマホからも頼めます。</p></details>
 </div></section>
 
 <footer><div class="wrap">
   <span data-l="en">KairoPhoto is free and open source under the GNU AGPL-3.0: <a href="https://github.com/aisnote/kairophoto">source code on GitHub</a> (v0.6.0 and earlier: MIT). A commercial licence, for use without the AGPL's conditions (in a closed-source product or service), is available: <a href="https://github.com/aisnote/kairophoto/issues">ask on GitHub</a>. The download includes third-party software listed in THIRD_PARTY_NOTICES.txt in the download. Place names © <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Claude and Claude Code are products of Anthropic; KairoPhoto is not made by Anthropic.</span>
   <span data-l="zh">KairoPhoto 免费开源，GNU AGPL-3.0 许可证：<a href="https://github.com/aisnote/kairophoto">GitHub 上的源代码</a>（v0.6.0 及更早为 MIT）。不想受 AGPL 条件约束（放进闭源产品或服务）可以购买商业授权：<a href="https://github.com/aisnote/kairophoto/issues">在 GitHub 上联系</a>。下载包所含第三方软件见下载包中的 THIRD_PARTY_NOTICES.txt。地名数据 © <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）。Claude 和 Claude Code 是 Anthropic 的产品；KairoPhoto 并非 Anthropic 出品。</span>
+  <span data-l="tw">KairoPhoto 免費開源，GNU AGPL-3.0 授權條款：<a href="https://github.com/aisnote/kairophoto">GitHub 上的原始碼</a>（v0.6.0 及更早為 MIT）。不想受 AGPL 條件約束（放進閉源產品或服務）可以購買商業授權：<a href="https://github.com/aisnote/kairophoto/issues">在 GitHub 上聯絡</a>。下載檔所含第三方軟體見下載檔中的 THIRD_PARTY_NOTICES.txt。地名資料 © <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）。Claude 和 Claude Code 是 Anthropic 的產品；KairoPhoto 並非 Anthropic 出品。</span>
+  <span data-l="ja">KairoPhoto は GNU AGPL-3.0 の無料のオープンソースです：<a href="https://github.com/aisnote/kairophoto">GitHub のソースコード</a>（v0.6.0 以前は MIT）。AGPL の条件なしで使いたい場合（非公開の製品やサービスに組み込むなど）は、商用ライセンスがあります：<a href="https://github.com/aisnote/kairophoto/issues">GitHub でご相談ください</a>。同梱のサードパーティソフトウェアは、ダウンロードに含まれる THIRD_PARTY_NOTICES.txt に記載しています。地名データ © <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）。Claude と Claude Code は Anthropic の製品です。KairoPhoto は Anthropic が作ったものではありません。</span>
 </div></footer>
 
 <script>
@@ -388,13 +519,15 @@ claude</code></pre></li>
 (function () {
   const q = new URLSearchParams(location.search).get("lang");
   let l = q;
-  if (l !== "zh" && l !== "en") { try { l = localStorage.getItem("kp.site.lang"); } catch (e) {} }
-  if (l !== "zh" && l !== "en") l = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  const TITLE = { en: "KairoPhoto: tidy your photos on your own PC", zh: "KairoPhoto：在自己电脑上整理照片", tw: "KairoPhoto：在自己電腦上整理照片", ja: "KairoPhoto：自分のパソコンで写真を整理" };
+  const own = navigator.language || "";
+  if (!TITLE[l]) { try { l = localStorage.getItem("kp.site.lang"); } catch (e) {} }
+  if (!TITLE[l]) l = /^zh\b.*(tw|hk|mo|hant)/i.test(own) ? "tw" : /^zh/i.test(own) ? "zh" : /^ja/i.test(own) ? "ja" : "en";
   set(l);
   document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { set(b.dataset.set); try { localStorage.setItem("kp.site.lang", b.dataset.set); } catch (e) {} });
   function set(lang) {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = lang === "zh" ? "KairoPhoto：在自己电脑上整理照片" : "KairoPhoto: tidy your photos on your own PC";
+    document.documentElement.lang = { en: "en", zh: "zh-CN", tw: "zh-TW", ja: "ja" }[lang];
+    document.title = TITLE[lang];
     document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.set === lang));
     // the screenshots in the same language
     document.querySelectorAll("img.sw").forEach(i => { i.src = `img/${lang}-${i.dataset.src}.webp`; i.loading = "lazy"; });
