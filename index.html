@@ -57,7 +57,8 @@ h3 { font-size:19px; margin:0 0 6px; }
 .jlist { margin:0; padding-left:20px; }
 .jlist li { margin-bottom:10px; }
 .jlist li b { color:var(--text); }
-.jstills { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:28px; max-width:760px; }
+.jstills { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:28px; max-width:1000px; }
+@media (max-width: 700px) { .jstills { grid-template-columns:repeat(2, 1fr); } }
 .jstills figure { margin:0; text-align:center; }
 .jstills img { width:100%; border-radius:14px; border:4px solid #11141a; }
 .jstills figcaption { font-size:14px; color:var(--dim); margin-top:6px; }
@@ -136,10 +137,10 @@ html[lang="en"] [data-l]:not([data-l="en"]), html[lang="zh-CN"] [data-l]:not([da
       <a class="btn" href="#claude"><span data-l="en">Use it with Claude Code</span><span data-l="zh">配合 Claude Code 使用</span><span data-l="tw">配合 Claude Code 使用</span><span data-l="ja">Claude Code と使う</span></a>
       <a class="btn" href="https://github.com/aisnote/kairophoto"><span data-l="en">Source code (AGPL-3.0)</span><span data-l="zh">源代码（AGPL-3.0）</span><span data-l="tw">原始碼（AGPL-3.0）</span><span data-l="ja">ソースコード（AGPL-3.0）</span></a>
     </div>
-    <p class="small" data-l="en">v0.9.0 · Windows 10 / 11, 64-bit · Linux x86-64 (Ubuntu 22.04+, Debian 12+) · free and open source (AGPL-3.0) · runs offline · AI on your CPU (OpenVINO), or on an NVIDIA GPU on Linux</p>
-    <p class="small" data-l="zh">v0.9.0 · Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免费开源（AGPL-3.0）· 离线运行 · AI 在本机 CPU 上运行（OpenVINO），Linux 上也可以用 NVIDIA 显卡</p>
-    <p class="small" data-l="tw">v0.9.0 · Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免費開源（AGPL-3.0）· 離線執行 · AI 在本機 CPU 上執行（OpenVINO），Linux 上也可以用 NVIDIA 顯示卡</p>
-    <p class="small" data-l="ja">v0.9.0 · Windows 10 / 11（64 ビット）· Linux x86-64（Ubuntu 22.04+、Debian 12+）· 無料のオープンソース（AGPL-3.0）· オフラインで動作 · AI はパソコンの CPU で動作（OpenVINO）、Linux では NVIDIA の GPU も使えます</p>
+    <p class="small" data-l="en">v0.10.0 · Windows 10 / 11, 64-bit · Linux x86-64 (Ubuntu 22.04+, Debian 12+) · free and open source (AGPL-3.0) · runs offline · AI on your CPU (OpenVINO), or on an NVIDIA GPU on Linux</p>
+    <p class="small" data-l="zh">v0.10.0 · Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免费开源（AGPL-3.0）· 离线运行 · AI 在本机 CPU 上运行（OpenVINO），Linux 上也可以用 NVIDIA 显卡</p>
+    <p class="small" data-l="tw">v0.10.0 · Windows 10 / 11 64 位 · Linux x86-64（Ubuntu 22.04+、Debian 12+）· 免費開源（AGPL-3.0）· 離線執行 · AI 在本機 CPU 上執行（OpenVINO），Linux 上也可以用 NVIDIA 顯示卡</p>
+    <p class="small" data-l="ja">v0.10.0 · Windows 10 / 11（64 ビット）· Linux x86-64（Ubuntu 22.04+、Debian 12+）· 無料のオープンソース（AGPL-3.0）· オフラインで動作 · AI はパソコンの CPU で動作（OpenVINO）、Linux では NVIDIA の GPU も使えます</p>
   </div>
   <div class="phones">
     <img class="sw" data-src="phone-scroll" alt="">
@@ -227,7 +228,10 @@ html[lang="en"] [data-l]:not([data-l="en"]), html[lang="zh-CN"] [data-l]:not([da
     <video class="swv" data-src="journey" controls playsinline preload="none"></video>
     <div>
       <ul class="jlist" data-l="en">
-        <li><b>From place to place.</b> The route drawn flight by flight, the year, each place with its dates and a few photos; the whole route and the totals at the end.</li>
+        <li><b>From place to place.</b> The route drawn flight by flight, the year, each place with its dates and a few photos; the whole route at the end.</li>
+        <li><b>An opening and a closing.</b> A turning globe comes down onto your map; at the end, if you like, the map folds back into it. Been around the world, all in one country? There is an opening for that too. Made by fixed rules, so they come out right every time; changed on their own in a minute or two, the rest of the film as it is. With <a href="#claude">Claude Code</a> you get a pair written for this trip alone.</li>
+        <li><b>A last line that fits your way.</b> Chosen by where you went, or your own words, in five looks: star map, letter, film credits, figures, New Year fireworks.</li>
+        <li><b>Short or every stop.</b> The best trips in a minute, or all of them in a long film. It goes on when you close the page; your films are kept there to watch, change, make again or delete.</li>
         <li><b>Any time span.</b> The last 3 months to 20 years, or the months you choose.</li>
         <li><b>Private by default.</b> Where you live never shows. The photos are landscapes and places only, never documents, cards or screens, and by default nobody is in them: faces and whole people (from behind, far away) are both looked for.</li>
         <li><b>Trips, not dots.</b> Each year's largest trip first; places named after the city they are in ("Tokyo", not the district).</li>
@@ -235,7 +239,10 @@ html[lang="en"] [data-l]:not([data-l="en"]), html[lang="zh-CN"] [data-l]:not([da
         <li>Portrait 9:16, square or landscape; Chinese (simplified or traditional), Japanese or English; how long the photos stay is up to you.</li>
       </ul>
       <ul class="jlist" data-l="zh">
-        <li><b>一站站飞过去。</b>路线一段段画出来，显示年份、每个地方的日期和几张照片，结尾是整条路线和统计。</li>
+        <li><b>一站站飞过去。</b>路线一段段画出来，显示年份、每个地方的日期和几张照片，最后是整条路线。</li>
+        <li><b>有开场，也有尾声。</b>转动的地球落到你的地图上；结尾还可以让地图合拢回地球。说是环游世界，其实都在一个国家？也有专门的开场。按固定规则生成，每次效果都稳；可以单独更换，一两分钟做好，中间的画面不变。配合 <a href="#claude">Claude Code</a>，还能为这趟旅行专门写一对。</li>
+        <li><b>最后一句话，按你的足迹来选。</b>也可以写自己的话；五种画面：星图、信笺、电影字幕、数字、新年烟花。</li>
+        <li><b>可长可短。</b>精选旅行做成一分钟，或者所有站点做成长视频。关掉页面也会继续做；做过的视频都在页面上，可以看、改、重新生成或删除。</li>
         <li><b>时间随你选。</b>过去 3 个月到 20 年，或者自选起止年月。</li>
         <li><b>默认保护隐私。</b>常住地不会出现；照片只用风景、场所类，不会出现文档、卡片、屏幕；默认照片里没有人——人脸和整个人（背影、远处的人）都会检测。</li>
         <li><b>按一次次旅行来选。</b>每年最大的那次旅行先进；地名用所在的大城市（“东京”而不是街区名）。</li>
@@ -243,7 +250,10 @@ html[lang="en"] [data-l]:not([data-l="en"]), html[lang="zh-CN"] [data-l]:not([da
         <li>竖屏 9:16、方形或横屏；简体中文、繁体中文、日文或英文；每站照片停留多久可以调。</li>
       </ul>
       <ul class="jlist" data-l="tw">
-        <li><b>一站站飛過去。</b>路線一段段畫出來，顯示年份、每個地方的日期和幾張照片，結尾是整條路線和統計。</li>
+        <li><b>一站站飛過去。</b>路線一段段畫出來，顯示年份、每個地方的日期和幾張照片，最後是整條路線。</li>
+        <li><b>有開場，也有尾聲。</b>轉動的地球落到你的地圖上；結尾還可以讓地圖合攏回地球。說是環遊世界，其實都在一個國家？也有專門的開場。按固定規則生成，每次效果都穩；可以單獨更換，一兩分鐘做好，中間的畫面不變。配合 <a href="#claude">Claude Code</a>，還能為這趟旅行專門寫一對。</li>
+        <li><b>最後一句話，按你的足跡來選。</b>也可以寫自己的話；五種畫面：星圖、信箋、電影字幕、數字、新年煙火。</li>
+        <li><b>可長可短。</b>精選旅行做成一分鐘，或者所有站點做成長影片。關掉頁面也會繼續做；做過的影片都在頁面上，可以看、改、重新生成或刪除。</li>
         <li><b>時間隨你選。</b>過去 3 個月到 20 年，或者自選起止年月。</li>
         <li><b>預設保護隱私。</b>常住地不會出現；照片只用風景、場所類，不會出現文件、卡片、螢幕；預設照片裡沒有人——人臉和整個人（背影、遠處的人）都會偵測。</li>
         <li><b>按一次次旅行來選。</b>每年最大的那次旅行先進；地名用所在的大城市（「東京」而不是街區名）。</li>
@@ -251,18 +261,21 @@ html[lang="en"] [data-l]:not([data-l="en"]), html[lang="zh-CN"] [data-l]:not([da
         <li>直向 9:16、方形或橫向；簡體中文、繁體中文、日文或英文；每站照片停留多久可以調。</li>
       </ul>
       <ul class="jlist" data-l="ja">
-        <li><b>場所から場所へ。</b>移動のたびに線が描かれ、年、各地の日付、数枚の写真が出ます。最後に全体のルートと合計を表示します。</li>
+        <li><b>場所から場所へ。</b>移動のたびに線が描かれ、年、各地の日付、数枚の写真が出ます。最後に全体のルートを表示します。</li>
+        <li><b>オープニングと締めくくり。</b>回る地球が、あなたの地図へ降りていきます。最後に地図が地球へ戻る締めくくりも付けられます。世界一周のはずが、実は一つの国だった？ そのためのオープニングもあります。決まった規則で作るので、いつも安定した仕上がりです。そこだけを 1〜2 分で変えられ、間の映像はそのままです。<a href="#claude">Claude Code</a> を使えば、この旅だけのための一組を書いてもらえます。</li>
+        <li><b>旅に合った、最後のひとこと。</b>訪れた場所に合わせて選びます。自分の言葉も使えます。見せ方は 5 種類：星図、手紙、映画の字幕、数字、新年の花火。</li>
+        <li><b>短くも、長くも。</b>選んだ旅を 1 分ほどに、またはすべての場所を長い動画に。ページを閉じても作成は続きます。作った動画はページに残り、見る、変える、作り直す、削除ができます。</li>
         <li><b>期間は自由。</b>過去 3 か月から 20 年まで。開始と終了の年月を選ぶこともできます。</li>
         <li><b>はじめからプライバシーを守ります。</b>住んでいる場所は出ません。使うのは風景と場所の写真だけで、書類、カード、画面は使いません。人も写りません。顔だけでなく、後ろ姿や遠くの人も検出します。</li>
         <li><b>点ではなく、旅ごとに。</b>毎年いちばん大きな旅から選びます。地名は近くの大きな都市の名前です（町名ではなく「東京」）。</li>
         <li><b>音楽。</b>付属の CC0 の 4 曲、自分の曲、または音楽なし。移動と写真には、小さな効果音が付きます。</li>
         <li>縦 9:16、正方形、横。日本語、英語、中国語（簡体字・繁体字）。写真を見せる長さも変えられます。</li>
       </ul>
-      <p data-l="en">On the web page: <b>Places › Make the film</b>. On the command line:</p>
-      <p data-l="zh">网页上：<b>地点 › 生成旅程视频</b>。命令行：</p>
-      <p data-l="tw">網頁上：<b>地點 › 生成旅程影片</b>。命令列：</p>
-      <p data-l="ja">ウェブページでは <b>場所 › 旅の動画を作る</b>。コマンドでは：</p>
-      <pre><code>.\kairophoto journey --years 5 --video journey.mp4 --music road</code></pre>
+      <p data-l="en">On the web page: <b>Journey films › Make the film</b>. On the command line:</p>
+      <p data-l="zh">网页上：<b>旅程视频 › 生成旅程视频</b>。命令行：</p>
+      <p data-l="tw">網頁上：<b>旅程影片 › 生成旅程影片</b>。命令列：</p>
+      <p data-l="ja">ウェブページでは <b>旅の動画 › 旅の動画を作る</b>。コマンドでは：</p>
+      <pre><code>.\kairophoto journey --years 5 --video journey.mp4 --music road --closing globe</code></pre>
       <div class="note" data-l="en">The film is rendered by <a href="https://github.com/aisnote/kairoframe">KairoFrame</a>, installed separately (one line, see its page). The pictures in this film are made up for this page.</div>
       <div class="note" data-l="zh">视频由 <a href="https://github.com/aisnote/kairoframe">KairoFrame</a> 生成，需要另外安装（一行命令，见它的页面）。这段示例视频里的照片是为本页生成的。</div>
       <div class="note" data-l="tw">影片由 <a href="https://github.com/aisnote/kairoframe">KairoFrame</a> 生成，需要另外安裝（一行命令，見它的頁面）。這段範例影片裡的照片是為本頁生成的。</div>
@@ -270,9 +283,10 @@ html[lang="en"] [data-l]:not([data-l="en"]), html[lang="zh-CN"] [data-l]:not([da
     </div>
   </div>
   <div class="jstills">
+    <figure><img class="sw" data-src="journey-open" alt=""><figcaption data-l="en">The opening: your figures, your routes on the globe</figcaption><figcaption data-l="zh">开场：你的数字，你在地球上的路线</figcaption><figcaption data-l="tw">開場：你的數字，你在地球上的路線</figcaption><figcaption data-l="ja">オープニング：旅の数字と、地球の上のルート</figcaption></figure>
     <figure><img class="sw" data-src="journey-stop" alt=""><figcaption data-l="en">A stop: the place, then its photos</figcaption><figcaption data-l="zh">到达一站：先看地点，再看照片</figcaption><figcaption data-l="tw">到達一站：先看地點，再看照片</figcaption><figcaption data-l="ja">到着：まず場所、それから写真</figcaption></figure>
-    <figure><img class="sw" data-src="journey-flight" alt=""><figcaption data-l="en">The flight to the next one</figcaption><figcaption data-l="zh">飞往下一站</figcaption><figcaption data-l="tw">飛往下一站</figcaption><figcaption data-l="ja">次の場所へ</figcaption></figure>
-    <figure><img class="sw" data-src="journey-end" alt=""><figcaption data-l="en">The whole route at the end</figcaption><figcaption data-l="zh">结尾：整条路线和统计</figcaption><figcaption data-l="tw">結尾：整條路線和統計</figcaption><figcaption data-l="ja">最後に、全体のルート</figcaption></figure>
+    <figure><img class="sw" data-src="journey-end" alt=""><figcaption data-l="en">The ending: a line that fits the way</figcaption><figcaption data-l="zh">结尾：一句合你足迹的话</figcaption><figcaption data-l="tw">結尾：一句合你足跡的話</figcaption><figcaption data-l="ja">結び：旅に合ったひとこと</figcaption></figure>
+    <figure><img class="sw" data-src="journey-close" alt=""><figcaption data-l="en">The closing: back to the globe</figcaption><figcaption data-l="zh">尾声：回到地球</figcaption><figcaption data-l="tw">尾聲：回到地球</figcaption><figcaption data-l="ja">締めくくり：地球へ戻る</figcaption></figure>
   </div>
 </div></section>
 
@@ -310,10 +324,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File get-ffmpeg.ps1   # videos: o
       <pre><code>.\kairophoto serve</code></pre></li>
   </ol>
   <h3 id="linux"><span data-l="en">On Linux</span><span data-l="zh">在 Linux 上</span><span data-l="tw">在 Linux 上</span><span data-l="ja">Linux の場合</span></h3>
-  <p data-l="en">There is no ready-made Linux package of v0.9.0 yet: build <code>kairophoto-linux-x64-….tar.xz</code> from <a href="https://github.com/aisnote/kairophoto">the source</a> with <code>tools/build_linux_release.sh</code> (Ubuntu 22.04+, Debian 12+, x86-64; no root, no installer). With an NVIDIA card, <code>./get-cuda.sh</code> adds the GPU (about 2 GB, no root; NVIDIA driver 580 or newer): the AI then runs about 15 times faster, and falls back to the CPU by itself when the GPU cannot be used.</p>
-  <p data-l="zh">v0.9.0 暂时没有现成的 Linux 安装包：请用 <a href="https://github.com/aisnote/kairophoto">源代码</a> 里的 <code>tools/build_linux_release.sh</code> 生成 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安装）。有 NVIDIA 显卡的话，运行 <code>./get-cuda.sh</code> 加上显卡支持（约 2 GB，不需要 root；NVIDIA 驱动 580 或更新）：AI 快约 15 倍；显卡用不了时自动改用 CPU。</p>
-  <p data-l="tw">v0.9.0 暫時沒有現成的 Linux 安裝包：請用 <a href="https://github.com/aisnote/kairophoto">原始碼</a> 裡的 <code>tools/build_linux_release.sh</code> 生成 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安裝）。有 NVIDIA 顯示卡的話，執行 <code>./get-cuda.sh</code> 加上顯示卡支援（約 2 GB，不需要 root；NVIDIA 驅動 580 或更新）：AI 快約 15 倍；顯示卡用不了時自動改用 CPU。</p>
-  <p data-l="ja">v0.9.0 の Linux 用パッケージはまだありません。<a href="https://github.com/aisnote/kairophoto">ソースコード</a>の <code>tools/build_linux_release.sh</code> で <code>kairophoto-linux-x64-….tar.xz</code> を作ってください（Ubuntu 22.04+、Debian 12+、x86-64。root もインストーラーも不要）。NVIDIA の GPU があれば、<code>./get-cuda.sh</code> で GPU に対応します（約 2 GB、root 不要、NVIDIA ドライバー 580 以降）。AI が約 15 倍速くなり、GPU が使えないときは自動で CPU に切り替わります。</p>
+  <p data-l="en">There is no ready-made Linux package of v0.10.0 yet: build <code>kairophoto-linux-x64-….tar.xz</code> from <a href="https://github.com/aisnote/kairophoto">the source</a> with <code>tools/build_linux_release.sh</code> (Ubuntu 22.04+, Debian 12+, x86-64; no root, no installer). With an NVIDIA card, <code>./get-cuda.sh</code> adds the GPU (about 2 GB, no root; NVIDIA driver 580 or newer): the AI then runs about 15 times faster, and falls back to the CPU by itself when the GPU cannot be used.</p>
+  <p data-l="zh">v0.10.0 暂时没有现成的 Linux 安装包：请用 <a href="https://github.com/aisnote/kairophoto">源代码</a> 里的 <code>tools/build_linux_release.sh</code> 生成 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安装）。有 NVIDIA 显卡的话，运行 <code>./get-cuda.sh</code> 加上显卡支持（约 2 GB，不需要 root；NVIDIA 驱动 580 或更新）：AI 快约 15 倍；显卡用不了时自动改用 CPU。</p>
+  <p data-l="tw">v0.10.0 暫時沒有現成的 Linux 安裝包：請用 <a href="https://github.com/aisnote/kairophoto">原始碼</a> 裡的 <code>tools/build_linux_release.sh</code> 生成 <code>kairophoto-linux-x64-….tar.xz</code>（Ubuntu 22.04+、Debian 12+，x86-64；不需要 root，不用安裝）。有 NVIDIA 顯示卡的話，執行 <code>./get-cuda.sh</code> 加上顯示卡支援（約 2 GB，不需要 root；NVIDIA 驅動 580 或更新）：AI 快約 15 倍；顯示卡用不了時自動改用 CPU。</p>
+  <p data-l="ja">v0.10.0 の Linux 用パッケージはまだありません。<a href="https://github.com/aisnote/kairophoto">ソースコード</a>の <code>tools/build_linux_release.sh</code> で <code>kairophoto-linux-x64-….tar.xz</code> を作ってください（Ubuntu 22.04+、Debian 12+、x86-64。root もインストーラーも不要）。NVIDIA の GPU があれば、<code>./get-cuda.sh</code> で GPU に対応します（約 2 GB、root 不要、NVIDIA ドライバー 580 以降）。AI が約 15 倍速くなり、GPU が使えないときは自動で CPU に切り替わります。</p>
   <pre><code>tar -xJf kairophoto-linux-x64-*.tar.xz &amp;&amp; cd kairophoto-linux-x64-*/
 ./get-ffmpeg.sh    # videos: once
 ./get-cuda.sh      # NVIDIA GPU: optional
@@ -467,6 +481,7 @@ claude</code></pre></li>
     <tr><td><code>serve</code></td><td data-l="en">the web page on your network</td><td data-l="zh">内网网页</td><td data-l="tw">區域網路網頁</td><td data-l="ja">家のネットワークで見るウェブページ</td></tr>
     <tr><td><code>doctor</code></td><td data-l="en">check the setup</td><td data-l="zh">检查环境</td><td data-l="tw">檢查環境</td><td data-l="ja">環境の確認</td></tr>
     <tr><td><code>journey --video f.mp4</code></td><td data-l="en">the journey film: your trips as an animated map (needs KairoFrame)</td><td data-l="zh">旅程视频：把旅行做成地图动画（需要 KairoFrame）</td><td data-l="tw">旅程影片：把旅行做成地圖動畫（需要 KairoFrame）</td><td data-l="ja">旅の動画：旅を地図のアニメーションに（KairoFrame が必要）</td></tr>
+    <tr><td><code>films</code></td><td data-l="en">the films kept on the page: another opening, ending or closing</td><td data-l="zh">页面上的旅程视频：更换开场、结尾、尾声</td><td data-l="tw">頁面上的旅程影片：更換開場、結尾、尾聲</td><td data-l="ja">ページに残した動画：オープニング、結び、締めくくりの変更</td></tr>
     <tr><td><code>card 12345</code></td><td data-l="en">one photo as a small poster, in one of 30 templates (needs KairoFrame)</td><td data-l="zh">小海报：把一张照片放进 30 个模板之一（需要 KairoFrame）</td><td data-l="tw">小海報：把一張照片放進 30 個範本之一（需要 KairoFrame）</td><td data-l="ja">ポスター：1 枚の写真を 30 種類のデザインのどれかに（KairoFrame が必要）</td></tr>
     <tr><td><code>poster 12345</code></td><td data-l="en">one photo as a Happy New Year poster (needs KairoFrame)</td><td data-l="zh">新年海报：把一张照片做成 Happy New Year 海报（需要 KairoFrame）</td><td data-l="tw">新年海報：把一張照片做成 Happy New Year 海報（需要 KairoFrame）</td><td data-l="ja">年賀ポスター：1 枚の写真を Happy New Year のポスターに（KairoFrame が必要）</td></tr>
     <tr><td><code>errors</code></td><td data-l="en">what went wrong (unreadable files, files gone, the AI), by cause, with what to do</td><td data-l="zh">哪里出了错（读不了的文件、不见了的文件、AI），按原因归类，附处理办法</td><td data-l="tw">哪裡出了錯（讀不了的檔案、不見了的檔案、AI），按原因歸類，附處理辦法</td><td data-l="ja">うまくいかなかったこと（読めないファイル、なくなったファイル、AI）を原因ごとに、対処法と一緒に表示</td></tr>
